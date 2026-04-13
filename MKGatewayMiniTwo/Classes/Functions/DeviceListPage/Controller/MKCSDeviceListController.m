@@ -364,7 +364,12 @@ MKCSDeviceModelDelegate>
 /// 当前MQTT服务器连接状态发生改变
 - (void)serverManagerStateChanged {
     if ([MKCSMQTTDataManager shared].state == MKCSMQTTSessionManagerStateConnecting) {
-        [self.loadingView showText:@"Connecting..." superView:self.titleLabel animated:YES];
+        UIView *customNavBar = [self valueForKey:@"customNavBar"];
+        if (customNavBar) {
+            [self.loadingView showText:@"Connecting..."
+                             superView:customNavBar
+                              animated:YES];
+        }
         return;
     }
     if ([MKCSMQTTDataManager shared].state == MKCSMQTTSessionManagerStateConnected) {
@@ -489,7 +494,7 @@ MKCSDeviceModelDelegate>
         [self.addView mas_remakeConstraints:^(MASConstraintMaker *make) {
             make.left.mas_equalTo(0);
             make.right.mas_equalTo(0);
-            make.top.mas_equalTo(self.view.mas_safeAreaLayoutGuideTop);
+            make.top.equalTo(self.view).offset(kTopBarHeight);
             make.bottom.mas_equalTo(self.footerView.mas_top);
         }];
         return;
@@ -499,7 +504,7 @@ MKCSDeviceModelDelegate>
     [self.tableView mas_remakeConstraints:^(MASConstraintMaker *make) {
         make.left.mas_equalTo(0);
         make.right.mas_equalTo(0);
-        make.top.mas_equalTo(self.view.mas_safeAreaLayoutGuideTop);
+        make.top.equalTo(self.view).offset(kTopBarHeight);
         make.bottom.mas_equalTo(self.footerView.mas_top);
     }];
     [self.tableView reloadData];
@@ -675,13 +680,13 @@ MKCSDeviceModelDelegate>
     [self.footerView mas_remakeConstraints:^(MASConstraintMaker *make) {
         make.left.mas_equalTo(0);
         make.right.mas_equalTo(0);
-        make.bottom.mas_equalTo(self.view.mas_safeAreaLayoutGuideBottom);
+        make.bottom.equalTo(self.view).offset(-kSafeAreaHeight);
         make.height.mas_equalTo(60.f);
     }];
     [self.footerView mas_remakeConstraints:^(MASConstraintMaker *make) {
         make.left.mas_equalTo(0);
         make.right.mas_equalTo(0);
-        make.bottom.mas_equalTo(self.view.mas_safeAreaLayoutGuideBottom);
+        make.bottom.equalTo(self.view).offset(-kSafeAreaHeight);
         make.height.mas_equalTo(60.f);
     }];
     UIButton *addButton = [MKCustomUIAdopter customButtonWithTitle:@"Add Devices"

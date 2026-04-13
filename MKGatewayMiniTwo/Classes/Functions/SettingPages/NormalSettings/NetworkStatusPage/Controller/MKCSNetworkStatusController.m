@@ -92,13 +92,13 @@
 #pragma mark - UI
 - (void)loadSubViews {
     self.defaultTitle = @"Network Status report interval";
-    self.titleLabel.font = MKFont(15.f);
+    [self setNavTitleFont:MKFont(15.f)];
     [self.rightButton setImage:LOADICON(@"MKGatewayMiniTwo", @"MKCSNetworkStatusController", @"cs_saveIcon.png") forState:UIControlStateNormal];
     [self.view addSubview:self.textField];
     [self.textField mas_makeConstraints:^(MASConstraintMaker *make) {
         make.left.mas_equalTo(30.f);
         make.right.mas_equalTo(-30.f);
-        make.top.mas_equalTo(self.view.mas_safeAreaLayoutGuideTop).mas_offset(30.f);
+        make.top.equalTo(self.view).offset(kTopBarHeight + 30.f);
         make.height.mas_equalTo(30.f);
     }];
     [self.view addSubview:self.noteLabel];
