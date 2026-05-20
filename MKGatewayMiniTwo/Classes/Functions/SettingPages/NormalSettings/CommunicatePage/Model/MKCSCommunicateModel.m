@@ -10,7 +10,7 @@
 
 #import "MKMacroDefines.h"
 
-#import "MKCSDeviceModeManager.h"
+#import "MKScannerDeviceModelManager.h"
 
 #import "MKCSMQTTInterface.h"
 
@@ -26,7 +26,7 @@
 
 - (void)readDataWithSucBlock:(void (^)(void))sucBlock failedBlock:(void (^)(NSError *error))failedBlock {
     dispatch_async(self.readQueue, ^{
-        if ([MKCSDeviceModeManager shared].isV2) {
+        if ([MKScannerDeviceModelManager shared].isV2) {
             if (![self readCommunicateTimeoutV2]) {
                 [self operationFailedBlockWithMsg:@"Read Data Error" block:failedBlock];
                 return;
@@ -46,7 +46,7 @@
 
 - (void)configDataWithSucBlock:(void (^)(void))sucBlock failedBlock:(void (^)(NSError *error))failedBlock {
     dispatch_async(self.readQueue, ^{
-        if ([MKCSDeviceModeManager shared].isV2) {
+        if ([MKScannerDeviceModelManager shared].isV2) {
             if (![self configCommunicateTimeoutV2]) {
                 [self operationFailedBlockWithMsg:@"Config Data Error" block:failedBlock];
                 return;
@@ -67,7 +67,7 @@
 #pragma mark - interface
 - (BOOL)readCommunicateTimeout {
     __block BOOL success = NO;
-    [MKCSMQTTInterface cs_readCommunicateTimeoutWithMacAddress:[MKCSDeviceModeManager shared].macAddress topic:[MKCSDeviceModeManager shared].subscribedTopic sucBlock:^(id  _Nonnull returnData) {
+    [MKCSMQTTInterface cs_readCommunicateTimeoutWithMacAddress:[MKScannerDeviceModelManager shared].macAddress topic:[MKScannerDeviceModelManager shared].subscribedTopic sucBlock:^(id  _Nonnull returnData) {
         success = YES;
         self.timeout = [NSString stringWithFormat:@"%@",returnData[@"data"][@"timeout"]];
         dispatch_semaphore_signal(self.semaphore);
@@ -80,7 +80,7 @@
 
 - (BOOL)configCommunicateTimeout {
     __block BOOL success = NO;
-    [MKCSMQTTInterface cs_configCommunicationTimeout:[self.timeout integerValue] macAddress:[MKCSDeviceModeManager shared].macAddress topic:[MKCSDeviceModeManager shared].subscribedTopic sucBlock:^(id  _Nonnull returnData) {
+    [MKCSMQTTInterface cs_configCommunicationTimeout:[self.timeout integerValue] macAddress:[MKScannerDeviceModelManager shared].macAddress topic:[MKScannerDeviceModelManager shared].subscribedTopic sucBlock:^(id  _Nonnull returnData) {
         success = YES;
         dispatch_semaphore_signal(self.semaphore);
     } failedBlock:^(NSError * _Nonnull error) {
@@ -92,7 +92,7 @@
 
 - (BOOL)readCommunicateTimeoutV2 {
     __block BOOL success = NO;
-    [MKCSMQTTInterface cs_readBleCommunicateTimeoutWithMacAddress:[MKCSDeviceModeManager shared].macAddress topic:[MKCSDeviceModeManager shared].subscribedTopic sucBlock:^(id  _Nonnull returnData) {
+    [MKCSMQTTInterface cs_readBleCommunicateTimeoutWithMacAddress:[MKScannerDeviceModelManager shared].macAddress topic:[MKScannerDeviceModelManager shared].subscribedTopic sucBlock:^(id  _Nonnull returnData) {
         success = YES;
         self.timeout = [NSString stringWithFormat:@"%@",returnData[@"data"][@"timeout"]];
         dispatch_semaphore_signal(self.semaphore);
@@ -105,7 +105,7 @@
 
 - (BOOL)configCommunicateTimeoutV2 {
     __block BOOL success = NO;
-    [MKCSMQTTInterface cs_configBleCommunicateTimeout:[self.timeout integerValue] macAddress:[MKCSDeviceModeManager shared].macAddress topic:[MKCSDeviceModeManager shared].subscribedTopic sucBlock:^(id  _Nonnull returnData) {
+    [MKCSMQTTInterface cs_configBleCommunicateTimeout:[self.timeout integerValue] macAddress:[MKScannerDeviceModelManager shared].macAddress topic:[MKScannerDeviceModelManager shared].subscribedTopic sucBlock:^(id  _Nonnull returnData) {
         success = YES;
         dispatch_semaphore_signal(self.semaphore);
     } failedBlock:^(NSError * _Nonnull error) {

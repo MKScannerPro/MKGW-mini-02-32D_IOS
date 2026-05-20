@@ -10,7 +10,7 @@
 
 #import "MKMacroDefines.h"
 
-#import "MKCSDeviceModeManager.h"
+#import "MKScannerDeviceModelManager.h"
 
 #import "MKCSMQTTInterface.h"
 
@@ -39,7 +39,7 @@
 #pragma mark - interface
 - (BOOL)readDeviceInfo {
     __block BOOL success = NO;
-    [MKCSMQTTInterface cs_readDeviceInfoWithMacAddress:[MKCSDeviceModeManager shared].macAddress topic:[MKCSDeviceModeManager shared].subscribedTopic sucBlock:^(id  _Nonnull returnData) {
+    [MKCSMQTTInterface cs_readDeviceInfoWithMacAddress:[MKScannerDeviceModelManager shared].macAddress topic:[MKScannerDeviceModelManager shared].subscribedTopic sucBlock:^(id  _Nonnull returnData) {
         success = YES;
         self.deviceName = returnData[@"data"][@"device_name"];
         self.productMode = returnData[@"data"][@"product_model"];

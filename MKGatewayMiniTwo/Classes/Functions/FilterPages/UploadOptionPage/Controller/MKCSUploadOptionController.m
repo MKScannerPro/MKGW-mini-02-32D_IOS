@@ -21,24 +21,28 @@
 #import "MKTableSectionLineHeader.h"
 #import "MKCustomUIAdopter.h"
 
+#import "MKScannerDeviceModelManager.h"
+#import "MKScannerDuplicateDataFilterController.h"
+#import "MKScannerFilterByAdvNameController.h"
+#import "MKScannerFilterByMacController.h"
+#import "MKScannerUploadDataOptionController.h"
+#import "MKScannerFilterCell.h"
+
 #import "MKCSDeviceModel.h"
-#import "MKCSDeviceModeManager.h"
 
 #import "MKCSUploadOptionModel.h"
 
-#import "MKCSFilterCell.h"
-
-#import "MKCSDuplicateDataFilterController.h"
-#import "MKCSUploadDataOptionController.h"
-
-#import "MKCSFilterByMacController.h"
-#import "MKCSFilterByAdvNameController.h"
 #import "MKCSFilterByRawDataController.h"
+
+#import "MKCSFilterByAdvNameModel.h"
+#import "MKCSFilterByMacModel.h"
+#import "MKCSDuplicateDataFilterModel.h"
+#import "MKCSUploadDataOptionModel.h"
 
 @interface MKCSUploadOptionController ()<UITableViewDelegate,
 UITableViewDataSource,
 MKNormalSliderCellDelegate,
-MKCSFilterCellDelegate>
+MKScannerFilterCellDelegate>
 
 @property (nonatomic, strong)MKBaseTableView *tableView;
 
@@ -164,7 +168,7 @@ MKCSFilterCellDelegate>
         return cell;
     }
     if (indexPath.section == 1) {
-        MKCSFilterCell *cell = [MKCSFilterCell initCellWithTableView:tableView];
+        MKScannerFilterCell *cell = [MKScannerFilterCell initCellWithTableView:tableView];
         cell.dataModel = self.section1List[indexPath.row];
         cell.delegate = self;
         return cell;
@@ -175,7 +179,7 @@ MKCSFilterCellDelegate>
         return cell;
     }
     if (indexPath.section == 3) {
-        MKCSFilterCell *cell = [MKCSFilterCell initCellWithTableView:tableView];
+        MKScannerFilterCell *cell = [MKScannerFilterCell initCellWithTableView:tableView];
         cell.dataModel = self.section3List[indexPath.row];
         cell.delegate = self;
         return cell;
@@ -202,19 +206,19 @@ MKCSFilterCellDelegate>
     }
 }
 
-#pragma mark - MKCSFilterCellDelegate
-- (void)cs_filterValueChanged:(NSInteger)dataListIndex index:(NSInteger)index {
+#pragma mark - MKScannerFilterCellDelegate
+- (void)mk_scanner_filterValueChanged:(NSInteger)dataListIndex index:(NSInteger)index {
     if (index == 0) {
         //Filter by PHY
         self.dataModel.phy = dataListIndex;
-        MKCSFilterCellModel *cellModel = self.section1List[0];
+        MKScannerFilterCellModel *cellModel = self.section1List[0];
         cellModel.dataListIndex = dataListIndex;
         return;
     }
     if (index == 1) {
         //Filter Relationship
         self.dataModel.relationship = dataListIndex;
-        MKCSFilterCellModel *cellModel = self.section3List[0];
+        MKScannerFilterCellModel *cellModel = self.section3List[0];
         cellModel.dataListIndex = dataListIndex;
         return;
     }
@@ -222,12 +226,14 @@ MKCSFilterCellDelegate>
 
 #pragma mark - cell event method
 - (void)filterByMACAddress {
-    MKCSFilterByMacController *vc = [[MKCSFilterByMacController alloc] init];
+    MKCSFilterByMacModel *model = [[MKCSFilterByMacModel alloc] init];
+    MKScannerFilterByMacController *vc = [[MKScannerFilterByMacController alloc] initWithProtocol:model];
     [self.navigationController pushViewController:vc animated:YES];
 }
 
 - (void)filterByADVName {
-    MKCSFilterByAdvNameController *vc = [[MKCSFilterByAdvNameController alloc] init];
+    MKCSFilterByAdvNameModel *model = [[MKCSFilterByAdvNameModel alloc] init];
+    MKScannerFilterByAdvNameController *vc = [[MKScannerFilterByAdvNameController alloc] initWithProtocol:model];
     [self.navigationController pushViewController:vc animated:YES];
 }
 
@@ -237,12 +243,15 @@ MKCSFilterCellDelegate>
 }
 
 - (void)duplicateDataFilter {
-    MKCSDuplicateDataFilterController *vc = [[MKCSDuplicateDataFilterController alloc] init];
+    MKCSDuplicateDataFilterModel *model = [[MKCSDuplicateDataFilterModel alloc] init];
+    MKScannerDuplicateDataFilterController *vc = [[MKScannerDuplicateDataFilterController alloc] initWithProtocol:model];
     [self.navigationController pushViewController:vc animated:YES];
 }
 
 - (void)uploadDataOption {
-    MKCSUploadDataOptionController *vc = [[MKCSUploadDataOptionController alloc] init];
+    MKCSUploadDataOptionModel *model = [[MKCSUploadDataOptionModel alloc] init];
+    model.isV2 = NO;
+    MKScannerUploadDataOptionController *vc = [[MKScannerUploadDataOptionController alloc] initWithProtocol:model];
     [self.navigationController pushViewController:vc animated:YES];
 }
 
@@ -305,7 +314,7 @@ MKCSFilterCellDelegate>
 }
 
 - (void)loadSection1Datas {
-    MKCSFilterCellModel *cellModel = [[MKCSFilterCellModel alloc] init];
+    MKScannerFilterCellModel *cellModel = [[MKScannerFilterCellModel alloc] init];
     cellModel.index = 0;
     cellModel.msg = @"Filter by PHY";
     cellModel.dataList = @[@"1M PHY(V4.2)",@"1M PHY(V5.0)",@"1M PHY(V4.2) & 1M PHY(V5.0)",@"Coded PHY(V5.0)"];
@@ -334,7 +343,7 @@ MKCSFilterCellDelegate>
 }
 
 - (void)loadSection3Datas {
-    MKCSFilterCellModel *cellModel = [[MKCSFilterCellModel alloc] init];
+    MKScannerFilterCellModel *cellModel = [[MKScannerFilterCellModel alloc] init];
     cellModel.index = 1;
     cellModel.msg = @"Filter Relationship";
     cellModel.dataList = @[@"Null",@"Only MAC",@"Only ADV Name",@"Only RAW DATA",@"ADV name&Raw data",@"MAC&ADV name&Raw data",@"ADV name | Raw data",@"ADV Name & MAC"];
@@ -360,7 +369,7 @@ MKCSFilterCellDelegate>
 
 #pragma mark - UI
 - (void)loadSubViews {
-    self.defaultTitle = [MKCSDeviceModeManager shared].deviceName;
+    self.defaultTitle = [MKScannerDeviceModelManager shared].deviceName;
     [self.rightButton setImage:LOADICON(@"MKGatewayMiniTwo", @"MKCSUploadOptionController", @"cs_saveIcon.png")
                       forState:UIControlStateNormal];
     [self.view addSubview:self.tableView];

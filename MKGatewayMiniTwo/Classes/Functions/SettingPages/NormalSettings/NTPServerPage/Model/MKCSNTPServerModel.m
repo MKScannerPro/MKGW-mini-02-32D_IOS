@@ -10,7 +10,7 @@
 
 #import "MKMacroDefines.h"
 
-#import "MKCSDeviceModeManager.h"
+#import "MKScannerDeviceModelManager.h"
 
 #import "MKCSMQTTInterface.h"
 
@@ -55,7 +55,7 @@
 #pragma mark - interface
 - (BOOL)readNTPServer {
     __block BOOL success = NO;
-    [MKCSMQTTInterface cs_readNTPServerWithMacAddress:[MKCSDeviceModeManager shared].macAddress topic:[MKCSDeviceModeManager shared].subscribedTopic sucBlock:^(id  _Nonnull returnData) {
+    [MKCSMQTTInterface cs_readNTPServerWithMacAddress:[MKScannerDeviceModelManager shared].macAddress topic:[MKScannerDeviceModelManager shared].subscribedTopic sucBlock:^(id  _Nonnull returnData) {
         success = YES;
         self.isOn = ([returnData[@"data"][@"switch_value"] integerValue] == 1);
         self.host = returnData[@"data"][@"server"];
@@ -69,7 +69,7 @@
 
 - (BOOL)configNTPServer {
     __block BOOL success = NO;
-    [MKCSMQTTInterface cs_configNTPServer:self.isOn host:self.host macAddress:[MKCSDeviceModeManager shared].macAddress topic:[MKCSDeviceModeManager shared].subscribedTopic sucBlock:^(id  _Nonnull returnData) {
+    [MKCSMQTTInterface cs_configNTPServer:self.isOn host:self.host macAddress:[MKScannerDeviceModelManager shared].macAddress topic:[MKScannerDeviceModelManager shared].subscribedTopic sucBlock:^(id  _Nonnull returnData) {
         success = YES;
         dispatch_semaphore_signal(self.semaphore);
     } failedBlock:^(NSError * _Nonnull error) {

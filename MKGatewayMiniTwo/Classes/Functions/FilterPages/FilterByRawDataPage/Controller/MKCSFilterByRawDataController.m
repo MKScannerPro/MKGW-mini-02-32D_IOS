@@ -19,22 +19,33 @@
 #import "MKNormalTextCell.h"
 #import "MKTextSwitchCell.h"
 
-#import "MKCSDeviceModeManager.h"
+#import "MKScannerDeviceModelManager.h"
+#import "MKScannerFilterByBeaconController.h"
+#import "MKScannerFilterByUIDController.h"
+#import "MKScannerFilterByURLController.h"
+#import "MKScannerFilterByTLMController.h"
+#import "MKScannerFilterByButtonController.h"
+#import "MKScannerFilterByTagController.h"
+#import "MKScannerFilterByPirController.h"
+#import "MKScannerFilterByOtherController.h"
+#import "MKScannerFilterByTofController.h"
+
+#import "MKScannerDeviceModelManager.h"
 #import "MKCSDeviceModel.h"
 
 #import "MKCSMQTTInterface.h"
 
 #import "MKCSFilterByRawDataModel.h"
 
-#import "MKCSFilterByBeaconController.h"
-#import "MKCSFilterByUIDController.h"
-#import "MKCSFilterByURLController.h"
-#import "MKCSFilterByTLMController.h"
-#import "MKCSFilterByButtonController.h"
-#import "MKCSFilterByTagController.h"
-#import "MKCSFilterByPirController.h"
-#import "MKCSFilterByTofController.h"
-#import "MKCSFilterByOtherController.h"
+#import "MKCSFilterByBeaconModel.h"
+#import "MKCSFilterByButtonModel.h"
+#import "MKCSFilterByOtherModel.h"
+#import "MKCSFilterByPirModel.h"
+#import "MKCSFilterByTagModel.h"
+#import "MKCSFilterByTLMModel.h"
+#import "MKCSFilterByUIDModel.h"
+#import "MKCSFilterByURLModel.h"
+#import "MKCSFilterByTofModel.h"
 
 @interface MKCSFilterByRawDataController ()<UITableViewDelegate,
 UITableViewDataSource,
@@ -77,56 +88,63 @@ mk_textSwitchCellDelegate>
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
     if (indexPath.section == 0 && indexPath.row == 0) {
         //iBeacon
-        MKCSFilterByBeaconController *vc = [[MKCSFilterByBeaconController alloc] init];
-        vc.pageType = mk_cs_filterByBeaconPageType_beacon;
-        [self.navigationController pushViewController:vc animated:YES];
+        MKCSFilterByBeaconModel *model = [[MKCSFilterByBeaconModel alloc] init];
+        MKScannerFilterByBeaconController *vc = [[MKScannerFilterByBeaconController alloc] initWithProtocol:model];
         return;
     }
     if (indexPath.section == 0 && indexPath.row == 1) {
         //Eddystone-UID
-        MKCSFilterByUIDController *vc = [[MKCSFilterByUIDController alloc] init];
+        MKCSFilterByUIDModel *model = [[MKCSFilterByUIDModel alloc] init];
+        MKScannerFilterByUIDController *vc = [[MKScannerFilterByUIDController alloc] initWithProtocol:model];
         [self.navigationController pushViewController:vc animated:YES];
         return;
     }
     if (indexPath.section == 0 && indexPath.row == 2) {
         //Eddystone-URL
-        MKCSFilterByURLController *vc = [[MKCSFilterByURLController alloc] init];
-        [self.navigationController pushViewController:vc animated:YES];
+        MKCSFilterByURLModel *model = [[MKCSFilterByURLModel alloc] init];
+        MKScannerFilterByURLController *vc = [[MKScannerFilterByURLController alloc] initWithProtocol:model];
         return;
     }
     if (indexPath.section == 0 && indexPath.row == 3) {
         //Eddystone-TLM
-        MKCSFilterByTLMController *vc = [[MKCSFilterByTLMController alloc] init];
+        MKCSFilterByTLMModel *model = [[MKCSFilterByTLMModel alloc] init];
+        MKScannerFilterByTLMController *vc = [[MKScannerFilterByTLMController alloc] initWithProtocol:model];
         [self.navigationController pushViewController:vc animated:YES];
         return;
     }
     if (indexPath.section == 2 && indexPath.row == 0) {
         //BXP-Button
-        MKCSFilterByButtonController *vc = [[MKCSFilterByButtonController alloc] init];
+        MKCSFilterByButtonModel *model = [[MKCSFilterByButtonModel alloc] init];
+        MKScannerFilterByButtonController *vc = [[MKScannerFilterByButtonController alloc] initWithProtocol:model];
         [self.navigationController pushViewController:vc animated:YES];
         return;
     }
     if (indexPath.section == 2 && indexPath.row == 1) {
         //BXP-Tag
-        MKCSFilterByTagController *vc = [[MKCSFilterByTagController alloc] init];
+        MKCSFilterByTagModel *model = [[MKCSFilterByTagModel alloc] init];
+        model.isV2 = NO;
+        MKScannerFilterByTagController *vc = [[MKScannerFilterByTagController alloc] initWithProtocol:model];
         [self.navigationController pushViewController:vc animated:YES];
         return;
     }
     if (indexPath.section == 2 && indexPath.row == 2) {
         //PIR
-        MKCSFilterByPirController *vc = [[MKCSFilterByPirController alloc] init];
+        MKCSFilterByPirModel *model = [[MKCSFilterByPirModel alloc] init];
+        MKScannerFilterByPirController *vc = [[MKScannerFilterByPirController alloc] initWithProtocol:model];
         [self.navigationController pushViewController:vc animated:YES];
         return;
     }
     if (indexPath.section == 2 && indexPath.row == 3) {
         //MK TOF
-        MKCSFilterByTofController *vc = [[MKCSFilterByTofController alloc] init];
+        MKCSFilterByTofModel *model = [[MKCSFilterByTofModel alloc] init];
+        MKScannerFilterByTofController *vc = [[MKScannerFilterByTofController alloc] initWithProtocol:model];
         [self.navigationController pushViewController:vc animated:YES];
         return;
     }
     if (indexPath.section == 2 && indexPath.row == 4) {
         //Other
-        MKCSFilterByOtherController *vc = [[MKCSFilterByOtherController alloc] init];
+        MKCSFilterByOtherModel *model = [[MKCSFilterByOtherModel alloc] init];
+        MKScannerFilterByOtherController *vc = [[MKScannerFilterByOtherController alloc] initWithProtocol:model];
         [self.navigationController pushViewController:vc animated:YES];
         return;
     }
@@ -206,7 +224,7 @@ mk_textSwitchCellDelegate>
 
 - (void)configFilterBXPDeviceInfo:(BOOL)isOn {
     [[MKHudManager share] showHUDWithTitle:@"Config..." inView:self.view isPenetration:NO];
-    [MKCSMQTTInterface cs_configFilterFilterBXPDeviceInfo:isOn macAddress:[MKCSDeviceModeManager shared].macAddress topic:[MKCSDeviceModeManager shared].subscribedTopic sucBlock:^(id  _Nonnull returnData) {
+    [MKCSMQTTInterface cs_configFilterFilterBXPDeviceInfo:isOn macAddress:[MKScannerDeviceModelManager shared].macAddress topic:[MKScannerDeviceModelManager shared].subscribedTopic sucBlock:^(id  _Nonnull returnData) {
         [[MKHudManager share] hide];
         MKTextSwitchCellModel *cellModel = self.section1List[0];
         cellModel.isOn = isOn;
@@ -220,7 +238,7 @@ mk_textSwitchCellDelegate>
 
 - (void)configFilterBXPACC:(BOOL)isOn {
     [[MKHudManager share] showHUDWithTitle:@"Config..." inView:self.view isPenetration:NO];
-    [MKCSMQTTInterface cs_configFilterBXPAcc:isOn macAddress:[MKCSDeviceModeManager shared].macAddress topic:[MKCSDeviceModeManager shared].subscribedTopic sucBlock:^(id  _Nonnull returnData) {
+    [MKCSMQTTInterface cs_configFilterBXPAcc:isOn macAddress:[MKScannerDeviceModelManager shared].macAddress topic:[MKScannerDeviceModelManager shared].subscribedTopic sucBlock:^(id  _Nonnull returnData) {
         [[MKHudManager share] hide];
         MKTextSwitchCellModel *cellModel = self.section1List[1];
         cellModel.isOn = isOn;
@@ -234,7 +252,7 @@ mk_textSwitchCellDelegate>
 
 - (void)configFilterBXPTH:(BOOL)isOn {
     [[MKHudManager share] showHUDWithTitle:@"Config..." inView:self.view isPenetration:NO];
-    [MKCSMQTTInterface cs_configFilterBXPTH:isOn macAddress:[MKCSDeviceModeManager shared].macAddress topic:[MKCSDeviceModeManager shared].subscribedTopic sucBlock:^(id  _Nonnull returnData) {
+    [MKCSMQTTInterface cs_configFilterBXPTH:isOn macAddress:[MKScannerDeviceModelManager shared].macAddress topic:[MKScannerDeviceModelManager shared].subscribedTopic sucBlock:^(id  _Nonnull returnData) {
         [[MKHudManager share] hide];
         MKTextSwitchCellModel *cellModel = self.section1List[2];
         cellModel.isOn = isOn;

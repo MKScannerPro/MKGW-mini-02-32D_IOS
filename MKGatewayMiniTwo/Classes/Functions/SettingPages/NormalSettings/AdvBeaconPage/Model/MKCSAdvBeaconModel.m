@@ -10,7 +10,7 @@
 
 #import "MKMacroDefines.h"
 
-#import "MKCSDeviceModeManager.h"
+#import "MKScannerDeviceModelManager.h"
 
 #import "MKCSMQTTInterface.h"
 
@@ -96,7 +96,7 @@
 #pragma mark - interface
 - (BOOL)readAdvBeaconDatas {
     __block BOOL success = NO;
-    [MKCSMQTTInterface cs_readAdvertiseBeaconParamsWithMacAddress:[MKCSDeviceModeManager shared].macAddress topic:[MKCSDeviceModeManager shared].subscribedTopic sucBlock:^(id  _Nonnull returnData) {
+    [MKCSMQTTInterface cs_readAdvertiseBeaconParamsWithMacAddress:[MKScannerDeviceModelManager shared].macAddress topic:[MKScannerDeviceModelManager shared].subscribedTopic sucBlock:^(id  _Nonnull returnData) {
         success = YES;
         self.advertise = ([returnData[@"data"][@"switch_value"] integerValue] == 1);
         self.major = [NSString stringWithFormat:@"%@",returnData[@"data"][@"major"]];
@@ -125,7 +125,7 @@
     dataModel.txPower = self.txPower;
     dataModel.rssi1m = self.rssi1m;
     
-    [MKCSMQTTInterface cs_configAdvertiseBeaconParams:dataModel macAddress:[MKCSDeviceModeManager shared].macAddress topic:[MKCSDeviceModeManager shared].subscribedTopic sucBlock:^(id  _Nonnull returnData) {
+    [MKCSMQTTInterface cs_configAdvertiseBeaconParams:dataModel macAddress:[MKScannerDeviceModelManager shared].macAddress topic:[MKScannerDeviceModelManager shared].subscribedTopic sucBlock:^(id  _Nonnull returnData) {
         success = YES;
         dispatch_semaphore_signal(self.semaphore);
     } failedBlock:^(NSError * _Nonnull error) {

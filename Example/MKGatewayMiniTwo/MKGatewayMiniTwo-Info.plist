@@ -8,23 +8,23 @@
 		<true/>
 	</dict>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>MKGW-mini-02-32D need to use your mobile phone bluetooth to communicate with devices.</string>
+	<string>MKCS-mini-02-32D need to use your mobile phone bluetooth to communicate with devices.</string>
 	<key>NSLocationUsageDescription</key>
-	<string>MKGW-mini-02-32D need to use your mobile phone bluetooth to communicate with devices.</string>
+	<string>MKCS-mini-02-32D need to use your mobile phone bluetooth to communicate with devices.</string>
 	<key>NSLocationAlwaysUsageDescription</key>
-	<string>MKGW-mini-02-32D need to use your mobile phone bluetooth to communicate with devices.</string>
+	<string>MKCS-mini-02-32D need to use your mobile phone bluetooth to communicate with devices.</string>
 	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
-	<string>MKGW-mini-02-32D need to use your mobile phone bluetooth to communicate with devices.</string>
+	<string>MKCS-mini-02-32D need to use your mobile phone bluetooth to communicate with devices.</string>
 	<key>NSBluetoothPeripheralUsageDescription</key>
-	<string>MKGW-mini-02-32D need to use your mobile phone bluetooth to communicate with devices.</string>
+	<string>MKCS-mini-02-32D need to use your mobile phone bluetooth to communicate with devices.</string>
 	<key>NSBluetoothAlwaysUsageDescription</key>
-	<string>MKGW-mini-02-32D need to use your mobile phone bluetooth to communicate with devices.</string>
+	<string>MKCS-mini-02-32D need to use your mobile phone bluetooth to communicate with devices.</string>
 	<key>UIFileSharingEnabled</key>
 	<true/>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
 	<key>CFBundleDisplayName</key>
-	<string>MKGW-mini-02-32D</string>
+	<string>MKCS-mini-02-32D</string>
 	<key>CFBundleExecutable</key>
 	<string>${EXECUTABLE_NAME}</string>
 	<key>CFBundleIdentifier</key>

@@ -11,7 +11,7 @@
 #import "MKMacroDefines.h"
 #import "NSString+MKAdd.h"
 
-#import "MKCSDeviceModeManager.h"
+#import "MKScannerDeviceModelManager.h"
 
 #import "MKCSMQTTInterface.h"
 
@@ -86,7 +86,7 @@
 #pragma mark - interface
 - (NSInteger)readOTAState {
     __block NSInteger status = -1;
-    [MKCSMQTTInterface cs_readOtaStatusWithMacAddress:[MKCSDeviceModeManager shared].macAddress topic:[MKCSDeviceModeManager shared].subscribedTopic sucBlock:^(id  _Nonnull returnData) {
+    [MKCSMQTTInterface cs_readOtaStatusWithMacAddress:[MKScannerDeviceModelManager shared].macAddress topic:[MKScannerDeviceModelManager shared].subscribedTopic sucBlock:^(id  _Nonnull returnData) {
         status = [returnData[@"data"][@"status"] integerValue];
         dispatch_semaphore_signal(self.semaphore);
     } failedBlock:^(NSError * _Nonnull error) {
@@ -98,7 +98,7 @@
 
 - (BOOL)readWifiInfos {
     __block BOOL success = NO;
-    [MKCSMQTTInterface cs_readWifiInfosWithMacAddress:[MKCSDeviceModeManager shared].macAddress topic:[MKCSDeviceModeManager shared].subscribedTopic sucBlock:^(id  _Nonnull returnData) {
+    [MKCSMQTTInterface cs_readWifiInfosWithMacAddress:[MKScannerDeviceModelManager shared].macAddress topic:[MKScannerDeviceModelManager shared].subscribedTopic sucBlock:^(id  _Nonnull returnData) {
         success = YES;
         self.security =  [returnData[@"data"][@"security_type"] integerValue];
         self.ssid = returnData[@"data"][@"ssid"];
@@ -118,7 +118,7 @@
 
 - (BOOL)configWifiInfos {
     __block BOOL success = NO;
-    [MKCSMQTTInterface cs_modifyWifiInfos:self macAddress:[MKCSDeviceModeManager shared].macAddress topic:[MKCSDeviceModeManager shared].subscribedTopic sucBlock:^(id  _Nonnull returnData) {
+    [MKCSMQTTInterface cs_modifyWifiInfos:self macAddress:[MKScannerDeviceModelManager shared].macAddress topic:[MKScannerDeviceModelManager shared].subscribedTopic sucBlock:^(id  _Nonnull returnData) {
         success = YES;
         dispatch_semaphore_signal(self.semaphore);
     } failedBlock:^(NSError * _Nonnull error) {
@@ -130,7 +130,7 @@
 
 - (BOOL)readNetworkInfos {
     __block BOOL success = NO;
-    [MKCSMQTTInterface cs_readNetworkInfosWithMacAddress:[MKCSDeviceModeManager shared].macAddress topic:[MKCSDeviceModeManager shared].subscribedTopic sucBlock:^(id  _Nonnull returnData) {
+    [MKCSMQTTInterface cs_readNetworkInfosWithMacAddress:[MKScannerDeviceModelManager shared].macAddress topic:[MKScannerDeviceModelManager shared].subscribedTopic sucBlock:^(id  _Nonnull returnData) {
         success = YES;
         self.dhcp = ([returnData[@"data"][@"dhcp_en"] integerValue] == 1);
         self.ip = returnData[@"data"][@"ip"];
@@ -147,7 +147,7 @@
 
 - (BOOL)configNetworkInfos {
     __block BOOL success = NO;
-    [MKCSMQTTInterface cs_modifyNetworkInfos:self macAddress:[MKCSDeviceModeManager shared].macAddress topic:[MKCSDeviceModeManager shared].subscribedTopic sucBlock:^(id  _Nonnull returnData) {
+    [MKCSMQTTInterface cs_modifyNetworkInfos:self macAddress:[MKScannerDeviceModelManager shared].macAddress topic:[MKScannerDeviceModelManager shared].subscribedTopic sucBlock:^(id  _Nonnull returnData) {
         success = YES;
         dispatch_semaphore_signal(self.semaphore);
     } failedBlock:^(NSError * _Nonnull error) {
@@ -159,7 +159,7 @@
 
 - (BOOL)configCerts {
     __block BOOL success = NO;
-    [MKCSMQTTInterface cs_modifyWifiCerts:self macAddress:[MKCSDeviceModeManager shared].macAddress topic:[MKCSDeviceModeManager shared].subscribedTopic sucBlock:^(id  _Nonnull returnData) {
+    [MKCSMQTTInterface cs_modifyWifiCerts:self macAddress:[MKScannerDeviceModelManager shared].macAddress topic:[MKScannerDeviceModelManager shared].subscribedTopic sucBlock:^(id  _Nonnull returnData) {
         success = YES;
         dispatch_semaphore_signal(self.semaphore);
     } failedBlock:^(NSError * _Nonnull error) {

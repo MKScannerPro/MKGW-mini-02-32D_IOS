@@ -22,6 +22,12 @@
 #import "MKTableSectionLineHeader.h"
 #import "MKProgressView.h"
 
+#import "MKScannerBleServerForDeviceController.h"
+#import "MKScannerBleBeaconController.h"
+#import "MKScannerBleNTPTimezoneController.h"
+#import "MKScannerBleScannerFilterController.h"
+#import "MKScannerBleDeviceInfoController.h"
+
 #import "MKCSCentralManager.h"
 #import "MKCSInterface+MKCSConfig.h"
 
@@ -32,12 +38,13 @@
 #import "MKCSDeviceMQTTParamsModel.h"
 
 #import "MKCSBleWifiSettingsController.h"
-#import "MKCSServerForDeviceController.h"
-#import "MKCSBleNTPTimezoneController.h"
-#import "MKCSBleScannerFilterController.h"
-#import "MKCSBleDeviceInfoController.h"
 #import "MKCSConnectSuccessController.h"
-#import "MKCSBleAdvBeaconController.h"
+
+#import "MKCSBleAdvBeaconModel.h"
+#import "MKCSBleDeviceInfoModel.h"
+#import "MKCSBleScannerFilterModel.h"
+#import "MKCSBleNTPTimezoneModel.h"
+#import "MKCSServerForDeviceModel.h"
 
 static NSString *const noteMsg = @"Please note the WIFI settings and MQTT settings are required,the other settings are optional.";
 
@@ -124,31 +131,50 @@ static NSString *const noteMsg = @"Please note the WIFI settings and MQTT settin
     }
     if (indexPath.section == 0 && indexPath.row == 1) {
         //MQTT settings
-        MKCSServerForDeviceController *vc = [[MKCSServerForDeviceController alloc] init];
+        MKCSServerForDeviceModel *model = [[MKCSServerForDeviceModel alloc] init];
+        MKScannerBleServerForDeviceController *vc = [[MKScannerBleServerForDeviceController alloc] initWithProtocol:model];
+        vc.updateCompleteBlock = ^(BOOL success) {
+            [MKCSDeviceMQTTParamsModel shared].mqttConfig = success;
+            [MKCSDeviceMQTTParamsModel shared].deviceModel.clientID = (success ? model.clientID : @"");
+            [MKCSDeviceMQTTParamsModel shared].deviceModel.deviceName = (success ? model.deviceName : @"");
+            [MKCSDeviceMQTTParamsModel shared].deviceModel.subscribedTopic = (success ? model.subscribeTopic : @"");
+            [MKCSDeviceMQTTParamsModel shared].deviceModel.publishedTopic = (success ? model.publishTopic : @"");
+            [MKCSDeviceMQTTParamsModel shared].deviceModel.macAddress = (success ? model.macAddress : @"");
+            [MKCSDeviceMQTTParamsModel shared].deviceModel.lwtStatus = (success ? model.lwtStatus : NO);
+            [MKCSDeviceMQTTParamsModel shared].deviceModel.lwtTopic = (success ? model.lwtTopic : @"");
+        };
         [self.navigationController pushViewController:vc animated:YES];
         return;
     }
     if (indexPath.section == 1 && indexPath.row == 0) {
         //NTP & Timezone
-        MKCSBleNTPTimezoneController *vc = [[MKCSBleNTPTimezoneController alloc] init];
+        MKCSBleNTPTimezoneModel *model = [[MKCSBleNTPTimezoneModel alloc] init];
+        MKScannerBleNTPTimezoneController *vc = [[MKScannerBleNTPTimezoneController alloc] initWithProtocol:model];
         [self.navigationController pushViewController:vc animated:YES];
         return;
     }
     if (indexPath.section == 1 && indexPath.row == 1) {
         //Scanner Filter
-        MKCSBleScannerFilterController *vc = [[MKCSBleScannerFilterController alloc] init];
+        BOOL supportInterval = [[MKCSDeviceMQTTParamsModel shared].deviceModel.deviceType isEqualToString:@"71"];
+        MKCSBleScannerFilterModel *model = [[MKCSBleScannerFilterModel alloc] init];
+        model.title = (supportInterval ? @"Scan & Upload" : @"Scanner Filter");
+        model.supportInterval = supportInterval;
+        MKScannerBleScannerFilterController *vc = [[MKScannerBleScannerFilterController alloc] initWithProtocol:model];
         [self.navigationController pushViewController:vc animated:YES];
         return;
     }
     if (indexPath.section == 1 && indexPath.row == 2) {
         //Advertise iBeacon
-        MKCSBleAdvBeaconController *vc = [[MKCSBleAdvBeaconController alloc] init];
+        MKCSBleAdvBeaconModel *model = [[MKCSBleAdvBeaconModel alloc] init];
+        model.isV2 = NO;
+        MKScannerBleBeaconController *vc = [[MKScannerBleBeaconController alloc] initWithProtocol:model];
         [self.navigationController pushViewController:vc animated:YES];
         return;
     }
     if (indexPath.section == 1 && indexPath.row == 3) {
         //Device Information
-        MKCSBleDeviceInfoController *vc = [[MKCSBleDeviceInfoController alloc] init];
+        MKCSBleDeviceInfoModel *model = [[MKCSBleDeviceInfoModel alloc] init];
+        MKScannerBleDeviceInfoController *vc = [[MKScannerBleDeviceInfoController alloc] initWithProtocol:model];
         [self.navigationController pushViewController:vc animated:YES];
         return;
     }

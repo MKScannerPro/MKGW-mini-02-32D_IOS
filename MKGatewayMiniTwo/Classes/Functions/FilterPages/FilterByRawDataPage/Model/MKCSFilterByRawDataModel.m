@@ -10,7 +10,7 @@
 
 #import "MKMacroDefines.h"
 
-#import "MKCSDeviceModeManager.h"
+#import "MKScannerDeviceModelManager.h"
 
 #import "MKCSMQTTInterface.h"
 
@@ -41,7 +41,7 @@
 #pragma mark - interface
 - (BOOL)readFilterByRawData {
     __block BOOL success = NO;
-    [MKCSMQTTInterface cs_readFilterByRawDataStatusWithMacAddress:[MKCSDeviceModeManager shared].macAddress topic:[MKCSDeviceModeManager shared].subscribedTopic sucBlock:^(id  _Nonnull returnData) {
+    [MKCSMQTTInterface cs_readFilterByRawDataStatusWithMacAddress:[MKScannerDeviceModelManager shared].macAddress topic:[MKScannerDeviceModelManager shared].subscribedTopic sucBlock:^(id  _Nonnull returnData) {
         success = YES;
         self.iBeacon = ([returnData[@"data"][@"ibeacon"] integerValue] == 1);
         self.uid = ([returnData[@"data"][@"eddystone_uid"] integerValue] == 1);

@@ -24,15 +24,17 @@
 #import "MKCSMQTTDataManager.h"
 #import "MKCSMQTTInterface.h"
 
-#import "MKCSDeviceModeManager.h"
+#import "MKScannerDeviceModelManager.h"
+#import "MKScannerMqttServerController.h"
+
 #import "MKCSDeviceModel.h"
 
 #import "MKCSDeviceDatabaseManager.h"
 
 #import "MKCSMqttParamsModel.h"
+#import "MKCSMqttServerModel.h"
 
 #import "MKCSMqttWifiSettingsController.h"
-#import "MKCSMqttServerController.h"
 
 @interface MKCSMqttParamsListController ()<UITableViewDelegate, UITableViewDataSource>
 
@@ -85,7 +87,8 @@
     }
     if (indexPath.section == 0 && indexPath.row == 1) {
         //MQTT Settings
-        MKCSMqttServerController *vc = [[MKCSMqttServerController alloc] init];
+        MKCSMqttServerModel *model = [[MKCSMqttServerModel alloc] init];
+        MKScannerMqttServerController *vc = [[MKScannerMqttServerController alloc] initWithProtocol:model];
         [self.navigationController pushViewController:vc animated:YES];
         return;
     }
@@ -141,7 +144,7 @@
 
 - (void)deviceReboot {
     [[MKHudManager share] showHUDWithTitle:@"Waiting..." inView:self.view isPenetration:NO];
-    [MKCSMQTTInterface cs_rebootDeviceWithMacAddress:[MKCSDeviceModeManager shared].macAddress topic:[MKCSDeviceModeManager shared].subscribedTopic sucBlock:^(id  _Nonnull returnData) {
+    [MKCSMQTTInterface cs_rebootDeviceWithMacAddress:[MKScannerDeviceModelManager shared].macAddress topic:[MKScannerDeviceModelManager shared].subscribedTopic sucBlock:^(id  _Nonnull returnData) {
         [[MKHudManager share] hide];
         [self updateLocaDeviceData];
     } failedBlock:^(NSError * _Nonnull error) {
@@ -153,13 +156,13 @@
 #pragma mark - private method
 - (void)updateLocaDeviceData {
     [[MKHudManager share] showHUDWithTitle:@"Waiting..." inView:self.view isPenetration:NO];
-    [MKCSDeviceDatabaseManager updateClientID:self.dataModel.clientID subscribedTopic:self.dataModel.subscribeTopic publishedTopic:self.dataModel.publishTopic lwtStatus:self.dataModel.lwtStatus lwtTopic:self.dataModel.lwtTopic macAddress:[MKCSDeviceModeManager shared].macAddress sucBlock:^{
+    [MKCSDeviceDatabaseManager updateClientID:self.dataModel.clientID subscribedTopic:self.dataModel.subscribeTopic publishedTopic:self.dataModel.publishTopic lwtStatus:self.dataModel.lwtStatus lwtTopic:self.dataModel.lwtTopic macAddress:[MKScannerDeviceModelManager shared].macAddress sucBlock:^{
         [[MKHudManager share] hide];
         [self.view showCentralToast:@"Setup succeed!"];
         [[NSNotificationCenter defaultCenter] postNotificationName:@"mk_cs_deviceModifyMQTTServerSuccessNotification"
                                                             object:nil
                                                           userInfo:@{
-            @"macAddress":SafeStr([MKCSDeviceModeManager shared].macAddress),
+            @"macAddress":SafeStr([MKScannerDeviceModelManager shared].macAddress),
             @"clientID":SafeStr(self.dataModel.clientID),
             @"subscribedTopic":SafeStr(self.dataModel.subscribeTopic),
             @"publishedTopic":SafeStr(self.dataModel.publishTopic),

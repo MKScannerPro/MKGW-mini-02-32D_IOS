@@ -17,7 +17,7 @@
 #import "MKHudManager.h"
 #import "MKNormalTextCell.h"
 
-#import "MKCSDeviceModeManager.h"
+#import "MKScannerDeviceModelManager.h"
 
 #import "MKCSDeviceInfoModel.h"
 
@@ -115,7 +115,7 @@
     cellModel7.rightMsg = self.dataModel.wifiStaMac;
     [self.dataList addObject:cellModel7];
     
-    if ([MKCSDeviceModeManager shared].isV2) {
+    if ([MKScannerDeviceModelManager shared].isV2) {
         MKNormalTextCellModel *cellModel10 = [[MKNormalTextCellModel alloc] init];
         cellModel10.leftMsg = @"BLE Firmware version";
         cellModel10.rightMsg = self.dataModel.bleFirmware;
@@ -123,7 +123,7 @@
     }
     
     MKNormalTextCellModel *cellModel8 = [[MKNormalTextCellModel alloc] init];
-    cellModel8.leftMsg = ([MKCSDeviceModeManager shared].isV2 ? @"BLE MAC" : @"BT MAC");
+    cellModel8.leftMsg = ([MKScannerDeviceModelManager shared].isV2 ? @"BLE MAC" : @"BT MAC");
     cellModel8.rightMsg = self.dataModel.btMac;
     [self.dataList addObject:cellModel8];
     

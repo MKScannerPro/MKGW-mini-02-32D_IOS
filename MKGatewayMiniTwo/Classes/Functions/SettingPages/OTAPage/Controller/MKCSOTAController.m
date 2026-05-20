@@ -25,7 +25,7 @@
 #import "MKCSMQTTDataManager.h"
 #import "MKCSMQTTInterface.h"
 
-#import "MKCSDeviceModeManager.h"
+#import "MKScannerDeviceModelManager.h"
 #import "MKCSDeviceModel.h"
 
 #import "MKCSOTAPageModel.h"
@@ -139,7 +139,7 @@ MKTextFieldCellDelegate>
 #pragma mark - note
 - (void)receiveOTAResult:(NSNotification *)note {
     NSDictionary *user = note.userInfo;
-    if (!ValidDict(user) || !ValidStr(user[@"device_info"][@"mac"]) || ![[MKCSDeviceModeManager shared].macAddress isEqualToString:user[@"device_info"][@"mac"]]) {
+    if (!ValidDict(user) || !ValidStr(user[@"device_info"][@"mac"]) || ![[MKScannerDeviceModelManager shared].macAddress isEqualToString:user[@"device_info"][@"mac"]]) {
         return;
     }
     [[MKHudManager share] hide];

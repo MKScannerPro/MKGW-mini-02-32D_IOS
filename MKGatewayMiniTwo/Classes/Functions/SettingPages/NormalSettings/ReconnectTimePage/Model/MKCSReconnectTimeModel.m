@@ -10,7 +10,7 @@
 
 #import "MKMacroDefines.h"
 
-#import "MKCSDeviceModeManager.h"
+#import "MKScannerDeviceModelManager.h"
 
 #import "MKCSMQTTInterface.h"
 
@@ -51,7 +51,7 @@
 #pragma mark - interface
 - (BOOL)readReconnectTimeout {
     __block BOOL success = NO;
-    [MKCSMQTTInterface cs_readNetworkReconnectTimeoutWithMacAddress:[MKCSDeviceModeManager shared].macAddress topic:[MKCSDeviceModeManager shared].subscribedTopic sucBlock:^(id  _Nonnull returnData) {
+    [MKCSMQTTInterface cs_readNetworkReconnectTimeoutWithMacAddress:[MKScannerDeviceModelManager shared].macAddress topic:[MKScannerDeviceModelManager shared].subscribedTopic sucBlock:^(id  _Nonnull returnData) {
         success = YES;
         self.timeout = [NSString stringWithFormat:@"%@",returnData[@"data"][@"timeout"]];
         dispatch_semaphore_signal(self.semaphore);
@@ -64,7 +64,7 @@
 
 - (BOOL)configReconnectTimeout {
     __block BOOL success = NO;
-    [MKCSMQTTInterface cs_configReconnectTimeout:[self.timeout integerValue] macAddress:[MKCSDeviceModeManager shared].macAddress topic:[MKCSDeviceModeManager shared].subscribedTopic sucBlock:^(id  _Nonnull returnData) {
+    [MKCSMQTTInterface cs_configReconnectTimeout:[self.timeout integerValue] macAddress:[MKScannerDeviceModelManager shared].macAddress topic:[MKScannerDeviceModelManager shared].subscribedTopic sucBlock:^(id  _Nonnull returnData) {
         success = YES;
         dispatch_semaphore_signal(self.semaphore);
     } failedBlock:^(NSError * _Nonnull error) {

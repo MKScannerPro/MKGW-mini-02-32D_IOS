@@ -101,10 +101,10 @@
         return;
     }
     self.deviceNameLabel.text = SafeStr(_dataModel.deviceName);
-    self.stateLabel.text = (_dataModel.onLineState == MKCSDeviceModelStateOnline ? @"Online" : @"Offline");
-    self.stateLabel.textColor = (_dataModel.onLineState == MKCSDeviceModelStateOnline ? NAVBAR_COLOR_MACROS : UIColorFromRGB(0xcccccc));
+    self.stateLabel.text = (_dataModel.onLineState == MKScannerDeviceModelStateOnline ? @"Online" : @"Offline");
+    self.stateLabel.textColor = (_dataModel.onLineState == MKScannerDeviceModelStateOnline ? NAVBAR_COLOR_MACROS : UIColorFromRGB(0xcccccc));
     self.macLabel.text = SafeStr(_dataModel.macAddress);
-    if (dataModel.onLineState == MKCSDeviceModelStateOffline) {
+    if (dataModel.onLineState == MKScannerDeviceModelStateOffline) {
         //设备离线
         self.wifiIcon.image = LOADICON(@"MKGatewayMiniTwo", @"MKCSDeviceListCell", @"cs_offline_wifi.png");
         return;

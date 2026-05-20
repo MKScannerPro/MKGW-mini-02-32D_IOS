@@ -10,7 +10,7 @@
 
 #import "MKMacroDefines.h"
 
-#import "MKCSDeviceModeManager.h"
+#import "MKScannerDeviceModelManager.h"
 
 #import "MKCSMQTTInterface.h"
 
@@ -51,7 +51,7 @@
 #pragma mark - interface
 - (BOOL)readReportInterval {
     __block BOOL success = NO;
-    [MKCSMQTTInterface cs_readNetworkStatusReportIntervalWithMacAddress:[MKCSDeviceModeManager shared].macAddress topic:[MKCSDeviceModeManager shared].subscribedTopic sucBlock:^(id  _Nonnull returnData) {
+    [MKCSMQTTInterface cs_readNetworkStatusReportIntervalWithMacAddress:[MKScannerDeviceModelManager shared].macAddress topic:[MKScannerDeviceModelManager shared].subscribedTopic sucBlock:^(id  _Nonnull returnData) {
         success = YES;
         self.interval = [NSString stringWithFormat:@"%@",returnData[@"data"][@"report_interval"]];
         dispatch_semaphore_signal(self.semaphore);
@@ -64,7 +64,7 @@
 
 - (BOOL)configReportInterval {
     __block BOOL success = NO;
-    [MKCSMQTTInterface cs_configNetworkStatusReportInterval:[self.interval integerValue] macAddress:[MKCSDeviceModeManager shared].macAddress topic:[MKCSDeviceModeManager shared].subscribedTopic sucBlock:^(id  _Nonnull returnData) {
+    [MKCSMQTTInterface cs_configNetworkStatusReportInterval:[self.interval integerValue] macAddress:[MKScannerDeviceModelManager shared].macAddress topic:[MKScannerDeviceModelManager shared].subscribedTopic sucBlock:^(id  _Nonnull returnData) {
         success = YES;
         dispatch_semaphore_signal(self.semaphore);
     } failedBlock:^(NSError * _Nonnull error) {

@@ -10,7 +10,7 @@
 
 #import "MKMacroDefines.h"
 
-#import "MKCSDeviceModeManager.h"
+#import "MKScannerDeviceModelManager.h"
 
 #import "MKCSMQTTInterface.h"
 
@@ -51,7 +51,7 @@
 #pragma mark - interface
 - (BOOL)readIndicatorLightStatus {
     __block BOOL success = NO;
-    [MKCSMQTTInterface cs_readIndicatorLightStatusWithMacAddress:[MKCSDeviceModeManager shared].macAddress topic:[MKCSDeviceModeManager shared].subscribedTopic sucBlock:^(id  _Nonnull returnData) {
+    [MKCSMQTTInterface cs_readIndicatorLightStatusWithMacAddress:[MKScannerDeviceModelManager shared].macAddress topic:[MKScannerDeviceModelManager shared].subscribedTopic sucBlock:^(id  _Nonnull returnData) {
         success = YES;
         self.server_connecting = [returnData[@"data"][@"server_connecting_led"] boolValue];
         self.server_connected = [returnData[@"data"][@"server_connected_led"] boolValue];
@@ -65,7 +65,7 @@
 
 - (BOOL)configIndicatorLightStatus {
     __block BOOL success = NO;
-    [MKCSMQTTInterface cs_configIndicatorLightStatus:self macAddress:[MKCSDeviceModeManager shared].macAddress topic:[MKCSDeviceModeManager shared].subscribedTopic sucBlock:^(id  _Nonnull returnData) {
+    [MKCSMQTTInterface cs_configIndicatorLightStatus:self macAddress:[MKScannerDeviceModelManager shared].macAddress topic:[MKScannerDeviceModelManager shared].subscribedTopic sucBlock:^(id  _Nonnull returnData) {
         success = YES;
         dispatch_semaphore_signal(self.semaphore);
     } failedBlock:^(NSError * _Nonnull error) {

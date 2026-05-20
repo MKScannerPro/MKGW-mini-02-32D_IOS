@@ -6,11 +6,11 @@
 //  Copyright © 2024 aadyx2007@163.com. All rights reserved.
 //
 
-#import "MKCSBleBaseController.h"
+#import <MKScannerCommonModule/MKScannerBleBaseController.h>
 
 NS_ASSUME_NONNULL_BEGIN
 
-@interface MKCSDeviceParamsListController : MKCSBleBaseController
+@interface MKCSDeviceParamsListController : MKScannerBleBaseController
 
 @property (nonatomic, copy)NSString *deviceType;
 

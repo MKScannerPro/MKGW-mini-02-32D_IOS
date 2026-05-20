@@ -186,11 +186,11 @@ if [[ "$CONFIGURATION" == "Debug" ]]; then
   install_framework "${BUILT_PRODUCTS_DIR}/MKCustomUIModule/MKCustomUIModule.framework"
   install_framework "${BUILT_PRODUCTS_DIR}/MKGatewayMiniTwo/MKGatewayMiniTwo.framework"
   install_framework "${BUILT_PRODUCTS_DIR}/MKIotCloudManager/MKIotCloudManager.framework"
+  install_framework "${BUILT_PRODUCTS_DIR}/MKScannerCommonModule/MKScannerCommonModule.framework"
   install_framework "${BUILT_PRODUCTS_DIR}/MLInputDodger/MLInputDodger.framework"
   install_framework "${BUILT_PRODUCTS_DIR}/Masonry/Masonry.framework"
   install_framework "${BUILT_PRODUCTS_DIR}/SSZipArchive/SSZipArchive.framework"
   install_framework "${BUILT_PRODUCTS_DIR}/Toast/Toast.framework"
-  install_framework "${BUILT_PRODUCTS_DIR}/WRNavigationBar/WRNavigationBar.framework"
   install_framework "${BUILT_PRODUCTS_DIR}/libxlsxwriter/xlsxwriter.framework"
 fi
 if [[ "$CONFIGURATION" == "Release" ]]; then
@@ -204,11 +204,11 @@ if [[ "$CONFIGURATION" == "Release" ]]; then
   install_framework "${BUILT_PRODUCTS_DIR}/MKCustomUIModule/MKCustomUIModule.framework"
   install_framework "${BUILT_PRODUCTS_DIR}/MKGatewayMiniTwo/MKGatewayMiniTwo.framework"
   install_framework "${BUILT_PRODUCTS_DIR}/MKIotCloudManager/MKIotCloudManager.framework"
+  install_framework "${BUILT_PRODUCTS_DIR}/MKScannerCommonModule/MKScannerCommonModule.framework"
   install_framework "${BUILT_PRODUCTS_DIR}/MLInputDodger/MLInputDodger.framework"
   install_framework "${BUILT_PRODUCTS_DIR}/Masonry/Masonry.framework"
   install_framework "${BUILT_PRODUCTS_DIR}/SSZipArchive/SSZipArchive.framework"
   install_framework "${BUILT_PRODUCTS_DIR}/Toast/Toast.framework"
-  install_framework "${BUILT_PRODUCTS_DIR}/WRNavigationBar/WRNavigationBar.framework"
   install_framework "${BUILT_PRODUCTS_DIR}/libxlsxwriter/xlsxwriter.framework"
 fi
 if [[ "$CONFIGURATION" == "adhoc" ]]; then
@@ -222,11 +222,11 @@ if [[ "$CONFIGURATION" == "adhoc" ]]; then
   install_framework "${BUILT_PRODUCTS_DIR}/MKCustomUIModule/MKCustomUIModule.framework"
   install_framework "${BUILT_PRODUCTS_DIR}/MKGatewayMiniTwo/MKGatewayMiniTwo.framework"
   install_framework "${BUILT_PRODUCTS_DIR}/MKIotCloudManager/MKIotCloudManager.framework"
+  install_framework "${BUILT_PRODUCTS_DIR}/MKScannerCommonModule/MKScannerCommonModule.framework"
   install_framework "${BUILT_PRODUCTS_DIR}/MLInputDodger/MLInputDodger.framework"
   install_framework "${BUILT_PRODUCTS_DIR}/Masonry/Masonry.framework"
   install_framework "${BUILT_PRODUCTS_DIR}/SSZipArchive/SSZipArchive.framework"
   install_framework "${BUILT_PRODUCTS_DIR}/Toast/Toast.framework"
-  install_framework "${BUILT_PRODUCTS_DIR}/WRNavigationBar/WRNavigationBar.framework"
   install_framework "${BUILT_PRODUCTS_DIR}/libxlsxwriter/xlsxwriter.framework"
 fi
 if [ "${COCOAPODS_PARALLEL_CODE_SIGN}" == "true" ]; then

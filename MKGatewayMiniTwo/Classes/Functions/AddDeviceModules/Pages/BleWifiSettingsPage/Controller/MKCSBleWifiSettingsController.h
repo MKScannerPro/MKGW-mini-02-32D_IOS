@@ -6,11 +6,11 @@
 //  Copyright © 2024 aadyx2007@163.com. All rights reserved.
 //
 
-#import "MKCSBleBaseController.h"
+#import <MKScannerCommonModule/MKScannerBleBaseController.h>
 
 NS_ASSUME_NONNULL_BEGIN
 
-@interface MKCSBleWifiSettingsController : MKCSBleBaseController
+@interface MKCSBleWifiSettingsController : MKScannerBleBaseController
 
 /// 是否是V2版本
 @property (nonatomic, assign)BOOL isV2;

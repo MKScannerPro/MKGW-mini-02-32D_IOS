@@ -11,7 +11,7 @@
 #import "MKMacroDefines.h"
 #import "NSString+MKAdd.h"
 
-#import "MKCSDeviceModeManager.h"
+#import "MKScannerDeviceModelManager.h"
 
 #import "MKCSMQTTInterface.h"
 
@@ -40,7 +40,7 @@
 #pragma mark - interface
 - (BOOL)readMqttInfos {
     __block BOOL success = NO;
-    [MKCSMQTTInterface cs_readMQTTParamsWithMacAddress:[MKCSDeviceModeManager shared].macAddress topic:[MKCSDeviceModeManager shared].subscribedTopic sucBlock:^(id  _Nonnull returnData) {
+    [MKCSMQTTInterface cs_readMQTTParamsWithMacAddress:[MKScannerDeviceModelManager shared].macAddress topic:[MKScannerDeviceModelManager shared].subscribedTopic sucBlock:^(id  _Nonnull returnData) {
         success = YES;
         self.clientID = returnData[@"data"][@"client_id"];
         self.subscribeTopic = returnData[@"data"][@"sub_topic"];

@@ -6,12 +6,12 @@
 //  Copyright © 2024 aadyx2007@163.com. All rights reserved.
 //
 
-#import "MKCSBaseViewController.h"
+#import <MKScannerCommonModule/MKScannerBaseController.h>
 
 NS_ASSUME_NONNULL_BEGIN
 
 @class MKCSDeviceModel;
-@interface MKCSConnectSuccessController : MKCSBaseViewController
+@interface MKCSConnectSuccessController : MKScannerBaseController
 
 @property (nonatomic, strong)MKCSDeviceModel *deviceModel;
 

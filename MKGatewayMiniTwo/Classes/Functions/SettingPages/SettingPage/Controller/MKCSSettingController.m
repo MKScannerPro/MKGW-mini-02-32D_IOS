@@ -25,7 +25,7 @@
 
 #import "MKCSDeviceDatabaseManager.h"
 
-#import "MKCSDeviceModeManager.h"
+#import "MKScannerDeviceModelManager.h"
 
 #import "MKCSMQTTInterface.h"
 
@@ -241,8 +241,8 @@ UITableViewDataSource>
         @strongify(self);
         [self saveDeviceLocalName];
     }];
-    self.localNameAsciiStr = SafeStr([MKCSDeviceModeManager shared].deviceName);
-    MKAlertViewTextField *textField = [[MKAlertViewTextField alloc] initWithTextValue:SafeStr([MKCSDeviceModeManager shared].deviceName)
+    self.localNameAsciiStr = SafeStr([MKScannerDeviceModelManager shared].deviceName);
+    MKAlertViewTextField *textField = [[MKAlertViewTextField alloc] initWithTextValue:SafeStr([MKScannerDeviceModelManager shared].deviceName)
                                                                           placeholder:@"1-20 characters"
                                                                         textFieldType:mk_normal
                                                                             maxLength:20
@@ -266,13 +266,13 @@ UITableViewDataSource>
     }
     [[MKHudManager share] showHUDWithTitle:@"Save..." inView:self.view isPenetration:NO];
     [MKCSDeviceDatabaseManager updateLocalName:self.localNameAsciiStr
-                                    macAddress:[MKCSDeviceModeManager shared].macAddress
+                                    macAddress:[MKScannerDeviceModelManager shared].macAddress
                                       sucBlock:^{
         [[MKHudManager share] hide];
         [[NSNotificationCenter defaultCenter] postNotificationName:@"mk_cs_deviceNameChangedNotification"
                                                             object:nil
                                                           userInfo:@{
-                                                              @"macAddress":[MKCSDeviceModeManager shared].macAddress,
+                                                              @"macAddress":[MKScannerDeviceModelManager shared].macAddress,
                                                               @"deviceName":self.localNameAsciiStr
                                                           }];
     }
@@ -285,7 +285,7 @@ UITableViewDataSource>
 #pragma mark - 设备复位
 - (void)resetDevice {
     [[MKHudManager share] showHUDWithTitle:@"Waiting..." inView:self.view isPenetration:NO];
-    [MKCSMQTTInterface cs_resetDeviceWithMacAddress:[MKCSDeviceModeManager shared].macAddress topic:[MKCSDeviceModeManager shared].subscribedTopic sucBlock:^(id  _Nonnull returnData) {
+    [MKCSMQTTInterface cs_resetDeviceWithMacAddress:[MKScannerDeviceModelManager shared].macAddress topic:[MKScannerDeviceModelManager shared].subscribedTopic sucBlock:^(id  _Nonnull returnData) {
         [[MKHudManager share] hide];
         [self removeDevice];
     } failedBlock:^(NSError * _Nonnull error) {
@@ -296,11 +296,11 @@ UITableViewDataSource>
 
 - (void)removeDevice {
     [[MKHudManager share] showHUDWithTitle:@"Delete..." inView:self.view isPenetration:NO];
-    [MKCSDeviceDatabaseManager deleteDeviceWithMacAddress:[MKCSDeviceModeManager shared].macAddress sucBlock:^{
+    [MKCSDeviceDatabaseManager deleteDeviceWithMacAddress:[MKScannerDeviceModelManager shared].macAddress sucBlock:^{
         [[MKHudManager share] hide];
         [[NSNotificationCenter defaultCenter] postNotificationName:@"mk_cs_deleteDeviceNotification"
                                                             object:nil
-                                                          userInfo:@{@"macAddress":[MKCSDeviceModeManager shared].macAddress}];
+                                                          userInfo:@{@"macAddress":[MKScannerDeviceModelManager shared].macAddress}];
         [self popToViewControllerWithClassName:@"MKCSDeviceListController"];
     } failedBlock:^(NSError * _Nonnull error) {
         [[MKHudManager share] hide];
@@ -311,7 +311,7 @@ UITableViewDataSource>
 #pragma mark - 设备重启
 - (void)rebootDevice {
     [[MKHudManager share] showHUDWithTitle:@"Waiting..." inView:self.view isPenetration:NO];
-    [MKCSMQTTInterface cs_rebootDeviceWithMacAddress:[MKCSDeviceModeManager shared].macAddress topic:[MKCSDeviceModeManager shared].subscribedTopic sucBlock:^(id  _Nonnull returnData) {
+    [MKCSMQTTInterface cs_rebootDeviceWithMacAddress:[MKScannerDeviceModelManager shared].macAddress topic:[MKScannerDeviceModelManager shared].subscribedTopic sucBlock:^(id  _Nonnull returnData) {
         [[MKHudManager share] hide];
         [self.view showCentralToast:@"Success!"];
     } failedBlock:^(NSError * _Nonnull error) {

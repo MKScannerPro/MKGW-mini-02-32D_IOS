@@ -20,7 +20,7 @@
 #import "MKCSMQTTDataManager.h"
 #import "MKCSMQTTInterface.h"
 
-#import "MKCSDeviceModeManager.h"
+#import "MKScannerDeviceModelManager.h"
 #import "MKCSDeviceModel.h"
 
 #import "MKCSResetByButtonCell.h"
@@ -73,7 +73,7 @@ MKCSResetByButtonCellDelegate>
 #pragma mark - Interface
 - (void)readDataFromDevice {
     [[MKHudManager share] showHUDWithTitle:@"Reading..." inView:self.view isPenetration:NO];
-    [MKCSMQTTInterface cs_readKeyResetTypeWithMacAddress:[MKCSDeviceModeManager shared].macAddress topic:[MKCSDeviceModeManager shared].subscribedTopic sucBlock:^(id  _Nonnull returnData) {
+    [MKCSMQTTInterface cs_readKeyResetTypeWithMacAddress:[MKScannerDeviceModelManager shared].macAddress topic:[MKScannerDeviceModelManager shared].subscribedTopic sucBlock:^(id  _Nonnull returnData) {
         [[MKHudManager share] hide];
         [self updateCellModel:[returnData[@"data"][@"key_reset_type"] integerValue]];
     } failedBlock:^(NSError * _Nonnull error) {
@@ -94,7 +94,7 @@ MKCSResetByButtonCellDelegate>
 
 - (void)configResetByButton:(NSInteger)index {
     [[MKHudManager share] showHUDWithTitle:@"Config..." inView:self.view isPenetration:NO];
-    [MKCSMQTTInterface cs_configKeyResetType:index macAddress:[MKCSDeviceModeManager shared].macAddress topic:[MKCSDeviceModeManager shared].subscribedTopic sucBlock:^(id  _Nonnull returnData) {
+    [MKCSMQTTInterface cs_configKeyResetType:index macAddress:[MKScannerDeviceModelManager shared].macAddress topic:[MKScannerDeviceModelManager shared].subscribedTopic sucBlock:^(id  _Nonnull returnData) {
         [[MKHudManager share] hide];
         [self updateCellModel:index];
     } failedBlock:^(NSError * _Nonnull error) {
