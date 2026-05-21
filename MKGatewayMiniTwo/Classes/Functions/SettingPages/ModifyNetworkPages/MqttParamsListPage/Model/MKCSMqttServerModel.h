@@ -10,9 +10,12 @@
 
 #import "MKScannerMqttServerProtocol.h"
 
+#import "MKCSMQTTConfigDefines.h"
+
 NS_ASSUME_NONNULL_BEGIN
 
-@interface MKCSMqttServerModel : NSObject<MKScannerMqttServerProtocol>
+@interface MKCSMqttServerModel : NSObject<MKScannerMqttServerProtocol,mk_cs_modifyMqttServerProtocol,
+mk_cs_modifyMqttServerCertsProtocol>
 
 @property (nonatomic, copy)NSString *host;
 
@@ -60,6 +63,9 @@ NS_ASSUME_NONNULL_BEGIN
 @property (nonatomic, copy)NSString *clientCertPath;
 
 - (NSString *)checkParams;
+
+/// 整数更新完成回调，1:成功 其他:失败
+@property (nonatomic, copy)void (^receiveUpdateCertsBlock)(NSInteger result);
 
 /// 更新数据
 /// @param model 数据源

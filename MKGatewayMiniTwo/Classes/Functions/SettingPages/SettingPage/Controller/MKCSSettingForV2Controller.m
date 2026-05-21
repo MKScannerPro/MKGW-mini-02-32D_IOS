@@ -24,22 +24,34 @@
 #import "MKTableSectionLineHeader.h"
 #import "MKAlertView.h"
 
-#import "MKCSDeviceDatabaseManager.h"
-
 #import "MKScannerDeviceModelManager.h"
+#import "MKScannerDeviceModelManager.h"
+#import "MKScannerDeviceInfoController.h"
+#import "MKScannerBeaconController.h"
+#import "MKScannerCommunicateController.h"
+#import "MKScannerDataReportController.h"
+#import "MKScannerNetworkStatusController.h"
+#import "MKScannerSystemTimeController.h"
+#import "MKScannerReconnectTimeController.h"
+#import "MKScannerOTAController.h"
+#import "MKScannerResetByButtonController.h"
+
+#import "MKCSDeviceDatabaseManager.h"
 
 #import "MKCSMQTTInterface.h"
 
 #import "MKCSIndicatorSettingsController.h"
-#import "MKCSNetworkStatusController.h"
-#import "MKCSCommunicateController.h"
-#import "MKCSSystemTimeController.h"
-#import "MKCSAdvBeaconV2Controller.h"
-#import "MKCSResetByButtonController.h"
-
-#import "MKCSOTAController.h"
 #import "MKCSMqttParamsListController.h"
-#import "MKCSDeviceInfoController.h"
+
+#import "MKCSDeviceInfoModel.h"
+#import "MKCSAdvBeaconModel.h"
+#import "MKCSCommunicateModel.h"
+#import "MKCSDataReportModel.h"
+#import "MKCSNetworkStatusModel.h"
+#import "MKCSSystemTimeModel.h"
+#import "MKCSReconnectTimeModel.h"
+#import "MKCSOTAPageModel.h"
+#import "MKCSResetByButtonModel.h"
 
 @interface MKCSSettingForV2Controller ()<UITableViewDelegate,
 UITableViewDataSource>
@@ -102,37 +114,44 @@ UITableViewDataSource>
     }
     if (indexPath.section == 0 && indexPath.row == 1) {
         //Network status report interval
-        MKCSNetworkStatusController *vc = [[MKCSNetworkStatusController alloc] init];
+        MKCSNetworkStatusModel *model = [[MKCSNetworkStatusModel alloc] init];
+        MKScannerNetworkStatusController *vc = [[MKScannerNetworkStatusController alloc] initWithProtocol:model];
         [self.navigationController pushViewController:vc animated:YES];
         return;
     }
     if (indexPath.section == 0 && indexPath.row == 2) {
         //Communicate timeout
-        MKCSCommunicateController *vc = [[MKCSCommunicateController alloc] init];
+        MKCSCommunicateModel *model = [[MKCSCommunicateModel alloc] init];
+        MKScannerCommunicateController *vc = [[MKScannerCommunicateController alloc] initWithProtocol:model];
         [self.navigationController pushViewController:vc animated:YES];
         return;
     }
     if (indexPath.section == 0 && indexPath.row == 3) {
         //System time
-        MKCSSystemTimeController *vc = [[MKCSSystemTimeController alloc] init];
+        MKCSSystemTimeModel *model = [[MKCSSystemTimeModel alloc] init];
+        MKScannerSystemTimeController *vc = [[MKScannerSystemTimeController alloc] initWithProtocol:model];
         [self.navigationController pushViewController:vc animated:YES];
         return;
     }
     if (indexPath.section == 0 && indexPath.row == 4) {
         //Advertisement settings
-        MKCSAdvBeaconV2Controller *vc = [[MKCSAdvBeaconV2Controller alloc] init];
+        MKCSAdvBeaconModel *model = [[MKCSAdvBeaconModel alloc] init];
+        model.isV2 = YES;
+        MKScannerBeaconController *vc = [[MKScannerBeaconController alloc] initWithProtocol:model];
         [self.navigationController pushViewController:vc animated:YES];
         return;
     }
     if (indexPath.section == 0 && indexPath.row == 5) {
         //Reset device by button
-        MKCSResetByButtonController *vc = [[MKCSResetByButtonController alloc] init];
+        MKCSResetByButtonModel *model = [[MKCSResetByButtonModel alloc] init];
+        MKScannerResetByButtonController *vc = [[MKScannerResetByButtonController alloc] initWithProtocol:model];
         [self.navigationController pushViewController:vc animated:YES];
         return;
     }
     if (indexPath.section == 1 && indexPath.row == 0) {
         //OTA
-        MKCSOTAController *vc = [[MKCSOTAController alloc] init];
+        MKCSOTAPageModel *model = [[MKCSOTAPageModel alloc] init];
+        MKScannerOTAController *vc = [[MKScannerOTAController alloc] initWithProtocol:model];
         [self.navigationController pushViewController:vc animated:YES];
         return;
     }
@@ -144,7 +163,8 @@ UITableViewDataSource>
     }
     if (indexPath.section == 2 && indexPath.row == 0) {
         //Device information
-        MKCSDeviceInfoController *vc = [[MKCSDeviceInfoController alloc] init];
+        MKCSDeviceInfoModel *model = [[MKCSDeviceInfoModel alloc] init];
+        MKScannerDeviceInfoController *vc = [[MKScannerDeviceInfoController alloc] initWithProtocol:model];
         [self.navigationController pushViewController:vc animated:YES];
         return;
     }

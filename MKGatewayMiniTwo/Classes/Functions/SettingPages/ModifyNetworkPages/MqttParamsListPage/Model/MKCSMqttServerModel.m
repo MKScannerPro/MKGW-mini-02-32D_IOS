@@ -14,6 +14,7 @@
 
 #import "MKScannerDeviceModelManager.h"
 
+#import "MKCSMQTTDataManager.h"
 #import "MKCSMQTTInterface.h"
 
 static NSString *const defaultSubTopic = @"{device_name}/{device_id}/app_to_device";
@@ -28,6 +29,33 @@ static NSString *const defaultPubTopic = @"{device_name}/{device_id}/device_to_a
 @end
 
 @implementation MKCSMqttServerModel
+
+- (void)dealloc {
+    NSLog(@"MKCSMqttServerModel销毁");
+    [[NSNotificationCenter defaultCenter] removeObserver:self];
+}
+
+- (instancetype)init {
+    if (self = [super init]) {
+        [[NSNotificationCenter defaultCenter] addObserver:self
+                                                 selector:@selector(receiveUpdateCerts:)
+                                                     name:MKCSReceiveDeviceUpdateMqttCertsResultNotification
+                                                   object:nil];
+    }
+    return self;
+}
+
+#pragma mark - note
+- (void)receiveUpdateCerts:(NSNotification *)note {
+    NSDictionary *user = note.userInfo;
+    if (!ValidDict(user) || !ValidStr(user[@"device_info"][@"mac"]) || ![[MKScannerDeviceModelManager shared].macAddress isEqualToString:user[@"device_info"][@"mac"]]) {
+        return;
+    }
+    NSInteger result = [user[@"data"][@"result_code"] integerValue];
+    if (self.receiveUpdateCertsBlock) {
+        self.receiveUpdateCertsBlock(result);
+    }
+}
 
 - (NSString *)checkParams {
     if (!ValidStr(self.host) || self.host.length > 64 || ![self.host isAsciiString]) {
