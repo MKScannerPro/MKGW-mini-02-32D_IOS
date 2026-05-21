@@ -343,8 +343,6 @@ typedef NS_ENUM(NSInteger, mk_cs_filterByNanoBeaconAdvType) {
  */
 @property (nonatomic, assign)NSInteger txPower;
 
-@property (nonatomic, assign)NSInteger rssi1m;
-
 @end
 
 

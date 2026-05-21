@@ -12,6 +12,7 @@
 
 #import "MKScannerDeviceModelManager.h"
 
+#import "MKCSMQTTDataManager.h"
 #import "MKCSMQTTInterface.h"
 
 @interface MKCSOTAPageModel ()
@@ -23,6 +24,11 @@
 @end
 
 @implementation MKCSOTAPageModel
+
+- (void)dealloc {
+    NSLog(@"");
+    [[NSNotificationCenter defaultCenter] removeObserver:self];
+}
 
 - (void)configDataWithSucBlock:(void (^)(void))sucBlock failedBlock:(void (^)(NSError *error))failedBlock {
     dispatch_async(self.readQueue, ^{
@@ -44,11 +50,19 @@
                 [self operationFailedBlockWithMsg:@"OTA Error" block:failedBlock];
                 return;
             }
+            [[NSNotificationCenter defaultCenter] addObserver:self
+                                                     selector:@selector(receiveOTAResult:)
+                                                         name:MKCSReceiveDeviceOTAResultNotification
+                                                       object:nil];
         }else if (self.otaType == 1) {
             if (![self startNpcOTA]) {
                 [self operationFailedBlockWithMsg:@"Npc OTA Error" block:failedBlock];
                 return;
             }
+            [[NSNotificationCenter defaultCenter] addObserver:self
+                                                     selector:@selector(receiveOTAResult:)
+                                                         name:MKCSReceiveDeviceNpcOTAResultNotification
+                                                       object:nil];
         }
         
         moko_dispatch_main_safe(^{
@@ -109,6 +123,18 @@
                                                 userInfo:@{@"errorInfo":msg}];
         block(error);
     });
+}
+
+- (void)receiveOTAResult:(NSNotification *)note {
+    NSDictionary *user = note.userInfo;
+    if (!ValidDict(user) || !ValidStr(user[@"device_info"][@"mac"]) || ![[MKScannerDeviceModelManager shared].macAddress isEqualToString:user[@"device_info"][@"mac"]]) {
+        return;
+    }
+    NSDictionary *dataDic = user[@"data"];
+    NSInteger result = [dataDic[@"result_code"] integerValue];
+    if (self.receiveOTAResult) {
+        self.receiveOTAResult(result);
+    }
 }
 
 #pragma mark - getter

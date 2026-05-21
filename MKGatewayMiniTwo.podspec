@@ -111,7 +111,6 @@ TODO: Add long description of the pod here.
     
     functions.dependency 'MKGatewayMiniTwo/SDK'
     functions.dependency 'MKGatewayMiniTwo/DatabaseManager'
-    functions.dependency 'MKGatewayMiniTwo/CTMediator'
     functions.dependency 'MKGatewayMiniTwo/DeviceModel'
     functions.dependency 'MKGatewayMiniTwo/CTMediator'
     functions.dependency 'MKGatewayMiniTwo/LoginManager'
