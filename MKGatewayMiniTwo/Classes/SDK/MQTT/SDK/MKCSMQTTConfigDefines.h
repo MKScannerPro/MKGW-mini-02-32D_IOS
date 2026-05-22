@@ -343,12 +343,12 @@ typedef NS_ENUM(NSInteger, mk_cs_filterByNanoBeaconAdvType) {
  */
 @property (nonatomic, assign)NSInteger txPower;
 
+@property (nonatomic, assign)NSInteger rssi1m;
+
 @end
 
 
 @protocol cs_advertiseBeaconV2Protocol <cs_advertiseBeaconProtocol>
-
-@property (nonatomic, assign)NSInteger rssi1M;
 
 @property (nonatomic, assign)BOOL connectable;
 
