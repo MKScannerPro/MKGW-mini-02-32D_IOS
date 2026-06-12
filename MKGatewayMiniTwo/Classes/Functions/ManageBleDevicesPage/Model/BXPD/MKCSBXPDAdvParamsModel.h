@@ -14,7 +14,8 @@ NS_ASSUME_NONNULL_BEGIN
 
 @interface MKCSBXPDAdvParamsModel : NSObject<MKScannerBXPDAdvParamsProtocol>
 
-@property (nonatomic, assign)NSInteger multiples;
+/// 是否是Tag
+@property (nonatomic, assign)BOOL isTag;
 
 @end
 
