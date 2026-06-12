@@ -416,6 +416,12 @@ static dispatch_once_t onceToken;
     if (!MKValidData(manufacturerData) || manufacturerData.length != 1) {
         return @{};
     }
+    NSString *deviceType = [MKBLEBaseSDKAdopter hexStringFromData:manufacturerData];
+    if (![deviceType isEqualToString:@"70"] && ![deviceType isEqualToString:@"71"]) {
+        //70为V1版本固件，71为V2版本固件
+        return @{};
+    }
+    
     if (normalData == nil) {
         return @{
             @"rssi":rssi,
@@ -424,11 +430,6 @@ static dispatch_once_t onceToken;
             @"deviceType":[MKBLEBaseSDKAdopter hexStringFromData:manufacturerData],
             @"connectable":advDic[CBAdvertisementDataIsConnectable],
         };
-    }
-    NSString *deviceType = [MKBLEBaseSDKAdopter hexStringFromData:manufacturerData];
-    if (![deviceType isEqualToString:@"70"] && ![deviceType isEqualToString:@"71"]) {
-        //70为V1版本固件，71为V2版本固件
-        return @{};
     }
     
     NSString *content = [MKBLEBaseSDKAdopter hexStringFromData:[normalData subdataWithRange:NSMakeRange(2, 6)]];

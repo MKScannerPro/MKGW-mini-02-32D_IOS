@@ -326,8 +326,10 @@ MKScannerManageBleDevicesCellDelegate>
 }
 
 - (void)pusPageWithType:(MKCSManageBleDevicesType)type {
-    UIViewController *vc = [MKCSBleDevicesPageAdopter loadBXPBDPage];
-    if (type == MKCSManageBleDevicesTypeOther) {
+    UIViewController *vc = nil;
+    if (type == MKCSManageBleDevicesTypeBXPBD) {
+        vc = [MKCSBleDevicesPageAdopter loadBXPBDPage];
+    } else {
         vc = [MKCSBleDevicesPageAdopter loadNormalConnectedPage];
     }
     

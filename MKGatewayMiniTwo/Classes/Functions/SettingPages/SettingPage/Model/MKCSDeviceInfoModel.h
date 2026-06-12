@@ -30,6 +30,8 @@ NS_ASSUME_NONNULL_BEGIN
 
 @property (nonatomic, copy)NSString *wifiStaMac;
 
+@property (nonatomic, copy)NSString *btFirmware;
+
 @property (nonatomic, copy)NSString *btMac;
 
 - (void)readDataWithSucBlock:(void (^)(NSArray <MKScannerDeviceInfoModel *>*dataList))sucBlock

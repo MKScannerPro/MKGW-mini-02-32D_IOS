@@ -66,6 +66,14 @@
 
 @implementation MKCSAdvBeaconModel
 
+- (instancetype)init {
+    if (self = [super init]) {
+        _supportRssi1m = YES;
+        _supportConnectable = [MKScannerDeviceModelManager shared].isV2;
+    }
+    return self;
+}
+
 - (void)readDataWithSucBlock:(void (^)(void))sucBlock failedBlock:(void (^)(NSError *error))failedBlock {
     dispatch_async(self.readQueue, ^{
         if (![self readAdvBeaconDatas]) {
@@ -106,8 +114,10 @@
         self.uuid = SafeStr(returnData[@"data"][@"uuid"]);
         self.advInterval = [NSString stringWithFormat:@"%@",returnData[@"data"][@"adv_interval"]];
         self.txPower = [returnData[@"data"][@"tx_power"] integerValue];
-        self.rssi1m = [returnData[@"data"][@"rssi_1m"] integerValue];
-        if (self.isV2) {
+        if (self.supportRssi1m) {
+            self.rssi1m = [returnData[@"data"][@"rssi_1m"] integerValue];
+        }
+        if (self.supportConnectable) {
             self.connectable = ([returnData[@"data"][@"connectable"] integerValue] == 1);
         }
         dispatch_semaphore_signal(self.semaphore);
@@ -130,7 +140,7 @@
     dataModel.txPower = self.txPower;
     dataModel.rssi1m = self.rssi1m;
     
-    if (self.isV2) {
+    if (self.supportConnectable) {
         dataModel.connectable = self.connectable;
         [MKCSMQTTInterface cs_configV2AdvertiseBeaconParams:dataModel macAddress:[MKScannerDeviceModelManager shared].macAddress topic:[MKScannerDeviceModelManager shared].subscribedTopic sucBlock:^(id  _Nonnull returnData) {
             success = YES;

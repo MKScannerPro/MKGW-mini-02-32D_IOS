@@ -16,6 +16,7 @@
 #import "MKCSManageBleDevicesManager.h"
 
 #import "MKScannerBXPButtonCRController.h"
+#import "MKScannerButtonV1Controller.h"
 #import "MKScannerBXPButtonController.h"
 #import "MKScannerBXPCController.h"
 #import "MKScannerBXPDController.h"
@@ -26,6 +27,7 @@
 #import "MKScannerNormalConnectedController.h"
 
 #import "MKCSBXPButtonCRPageModel.h"
+#import "MKCSButtonPageV1Model.h"
 #import "MKCSBXPButtonPageModel.h"
 #import "MKCSBXPCPageModel.h"
 #import "MKCSBXPDPageModel.h"
@@ -44,8 +46,13 @@
 }
 
 + (UIViewController *)loadBXPBDPage {
-    MKCSBXPButtonPageModel *model = [[MKCSBXPButtonPageModel alloc] init];
-    MKScannerBXPButtonController *vc = [[MKScannerBXPButtonController alloc] initWithProtocol:model];
+    if ([MKScannerDeviceModelManager shared].isV2) {
+        MKCSBXPButtonPageModel *model = [[MKCSBXPButtonPageModel alloc] init];
+        MKScannerBXPButtonController *vc = [[MKScannerBXPButtonController alloc] initWithProtocol:model];
+        return vc;
+    }
+    MKCSButtonPageV1Model *model = [[MKCSButtonPageV1Model alloc] init];
+    MKScannerButtonV1Controller *vc = [[MKScannerButtonV1Controller alloc] initWithProtocol:model];
     return vc;
 }
 

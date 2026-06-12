@@ -136,7 +136,6 @@ UITableViewDataSource>
     if (indexPath.section == 0 && indexPath.row == 4) {
         //Advertisement settings
         MKCSAdvBeaconModel *model = [[MKCSAdvBeaconModel alloc] init];
-        model.isV2 = YES;
         MKScannerBeaconController *vc = [[MKScannerBeaconController alloc] initWithProtocol:model];
         [self.navigationController pushViewController:vc animated:YES];
         return;

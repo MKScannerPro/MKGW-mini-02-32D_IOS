@@ -85,6 +85,8 @@ typedef NS_ENUM(NSInteger, mk_cs_serverOperationID) {
     mk_cs_server_taskReadBXPButtonConnectedDeviceInfoOperation, //读取已连接BXP-Button设备信息
     mk_cs_server_taskReadBXPButtonStatusOperation,              //读取已连接BXP-Button的状态
     mk_cs_server_taskDismissAlarmStatusOperation,               //BXP-Button消警
+    mk_cs_server_taskConfigDeviceLedReminderOperation,          //LED提醒
+    mk_cs_server_taskConfigDeviceBuzzerReminderOperation,       //Buzzer提醒
     
     mk_cs_server_taskReadGatewayBleConnectStatusOperation,      //读取网关蓝牙连接的状态
     
@@ -110,6 +112,8 @@ typedef NS_ENUM(NSInteger, mk_cs_serverOperationID) {
     mk_cs_server_taskBxpBtnRemotePowerOffOperation,         //BXP-B-D 远程关机
     mk_cs_server_taskBxpBtnReadAdvParamsOperation,          //BXP-B-D 读取广播参数
     mk_cs_server_taskBxpBtnConfigAdvParamsOperation,        //BXP-B-D 配置广播参数
+    mk_cs_server_taskBxpBtnReadBatteryAdvModeOperation,     //BXP-B-D 读取广中电池电压类型
+    mk_cs_server_taskBxpBtnConfigBatteryAdvModeOperation,   //BXP-B-D 配置广中电池电压类型
     
     
     mk_cs_server_taskConnectBXPButtonCRWithMacOperation,    //BXP-B-CR 连接设备
@@ -125,7 +129,8 @@ typedef NS_ENUM(NSInteger, mk_cs_serverOperationID) {
     mk_cs_server_taskBXPCRNotifyAlarmDataOperation,                 //BXP-B-CR控制监听触发记录
     mk_cs_server_taskBxpBtnCRReadAdvParamsOperation,                //BXP-B-CR读取广播参数
     mk_cs_server_taskBxpBtnCRConfigAdvParamsOperation,              //BXP-B-CR配置广播参数
-    
+    mk_cs_server_taskBxpBtnCRReadBatteryAdvModeOperation,           //BXP-B-CR读取广播中电池电压显示类型
+    mk_cs_server_taskBxpBtnCRConfigBatteryAdvModeOperation,         //BXP-B-CR配置广播中电池电压显示类型
     
     mk_cs_server_taskConnectBXPCWithMacOperation,           //BXP-C 连接设备
     mk_cs_server_taskReadBXPCConnectedDeviceInfoOperation,  //BXP-C 读取设备信息
@@ -178,6 +183,8 @@ typedef NS_ENUM(NSInteger, mk_cs_serverOperationID) {
     mk_cs_server_taskBXPSPowerOffOperation,                 //BXP-S 远程关机
     mk_cs_server_taskReadBXPSAdvParamsOperation,            //BXP-S 读取通道广播参数
     mk_cs_server_taskConfigBXPSAdvParamsOperation,          //BXP-S 配置通道广播参数
+    mk_cs_server_taskReadBXPSBatteryAdvModeOperation,       //BXP-S 读取电池电压显示类型
+    mk_cs_server_taskConfigBXPSBatteryAdvModeOperation,     //BXP-S 配置电池电压显示类型
     
     mk_cs_server_taskConnectMKPirWithMacOperation,          //MK Pir 连接设备
     mk_cs_server_taskReadMKPirConnectedDeviceInfoOperation, //MK Pir 读取设备信息
@@ -210,4 +217,10 @@ typedef NS_ENUM(NSInteger, mk_cs_serverOperationID) {
     
     mk_cs_server_taskReadBleCommunicateTimeoutOperation,    //读取蓝牙连接通信超时时间
     mk_cs_server_taskConfigBleCommunicateTimeoutOperation,  //配置蓝牙连接通信超时时间
+    
+    mk_cs_server_taskReadDataParsingSettingOperation,   //读取各beacon解析开关
+    mk_cs_server_taskConfigDataParsingSettingOperation, //配置各beacon解析开关
+    
+    mk_cs_server_taskReadBleScanModeOperation,  //读取蓝牙扫描模式
+    mk_cs_server_taskConfigBleScanModeOperation,  //配置蓝牙扫描模式
 };

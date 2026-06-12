@@ -25,7 +25,7 @@
 #import "MKScannerDuplicateDataFilterController.h"
 #import "MKScannerFilterByAdvNameController.h"
 #import "MKScannerFilterByMacController.h"
-#import "MKScannerUploadDataOptionController.h"
+#import "MKScannerUploadDataOptionV2Controller.h"
 #import "MKScannerFilterCell.h"
 
 #import "MKCSDeviceModel.h"
@@ -251,7 +251,7 @@ MKScannerFilterCellDelegate>
 - (void)uploadDataOption {
     MKCSUploadDataOptionModel *model = [[MKCSUploadDataOptionModel alloc] init];
     model.isV2 = NO;
-    MKScannerUploadDataOptionController *vc = [[MKScannerUploadDataOptionController alloc] initWithProtocol:model];
+    MKScannerUploadDataOptionV2Controller *vc = [[MKScannerUploadDataOptionV2Controller alloc] initWithProtocol:model];
     [self.navigationController pushViewController:vc animated:YES];
 }
 

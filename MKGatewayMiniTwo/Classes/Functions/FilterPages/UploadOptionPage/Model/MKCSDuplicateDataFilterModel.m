@@ -24,6 +24,13 @@
 
 @implementation MKCSDuplicateDataFilterModel
 
+- (instancetype)init {
+    if (self = [super init]) {
+        _supportStrategy = YES;
+    }
+    return self;
+}
+
 - (void)readDataWithSucBlock:(void (^)(void))sucBlock failedBlock:(void (^)(NSError *error))failedBlock {
     dispatch_async(self.readQueue, ^{
         if (![self readDuplicateDataFilter]) {

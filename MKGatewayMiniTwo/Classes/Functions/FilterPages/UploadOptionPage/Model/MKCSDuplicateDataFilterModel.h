@@ -14,6 +14,9 @@ NS_ASSUME_NONNULL_BEGIN
 
 @interface MKCSDuplicateDataFilterModel : NSObject<MKScannerDuplicateDataFilterProtocol>
 
+/// 是否支持Strategy
+@property (nonatomic, assign)BOOL supportStrategy;
+
 /// 0:None    1:MAC   2:MAC+Data  type  3:MAC+Raw data
 @property (nonatomic, assign)NSInteger rule;
 
@@ -21,10 +24,6 @@ NS_ASSUME_NONNULL_BEGIN
 @property (nonatomic, assign)NSInteger strategy;
 
 @property (nonatomic, copy)NSString *time;
-
-- (void)readDataWithSucBlock:(void (^)(void))sucBlock failedBlock:(void (^)(NSError *error))failedBlock;
-
-- (void)configDataWithSucBlock:(void (^)(void))sucBlock failedBlock:(void (^)(NSError *error))failedBlock;
 
 @end
 

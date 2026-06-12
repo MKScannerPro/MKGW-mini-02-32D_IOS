@@ -43,7 +43,6 @@ TODO: Add long description of the pod here.
   s.subspec 'Target' do |target|
     
     target.source_files = 'MKGatewayMiniTwo/Classes/Target/**/*.{h,m}'
-    target.preserve_paths = 'MKGatewayMiniTwo/Classes/Target/**/*'
     
     target.dependency 'MKGatewayMiniTwo/Functions'
   
@@ -52,7 +51,6 @@ TODO: Add long description of the pod here.
   s.subspec 'CTMediator' do |mediator|
     
     mediator.source_files = 'MKGatewayMiniTwo/Classes/CTMediator/**/*.{h,m}'
-    mediator.preserve_paths = 'MKGatewayMiniTwo/Classes/CTMediator/**/*'
     
     mediator.dependency 'CTMediator'
   
@@ -60,9 +58,6 @@ TODO: Add long description of the pod here.
   
   s.subspec 'DatabaseManager' do |database|
     database.source_files = 'MKGatewayMiniTwo/Classes/DatabaseManager/**/*.{h,m}'
-    database.preserve_paths = 'MKGatewayMiniTwo/Classes/DatabaseManager/**/*'
-    
-    database.dependency 'MKGatewayMiniTwo/SDK'
     
     database.dependency 'FMDB'
     
@@ -72,16 +67,13 @@ TODO: Add long description of the pod here.
   s.subspec 'DeviceModel' do |device|
     
     device.source_files = 'MKGatewayMiniTwo/Classes/DeviceModel/**/*.{h,m}'
-    device.preserve_paths = 'MKGatewayMiniTwo/Classes/DeviceModel/**/*'
 
-    device.dependency 'MKBaseModuleLibrary'
     device.dependency 'MKGatewayMiniTwo/SDK'
   
   end
   
   s.subspec 'SDK' do |sdk|
     sdk.source_files = 'MKGatewayMiniTwo/Classes/SDK/**/*.{h,m}'
-    sdk.preserve_paths = 'MKGatewayMiniTwo/Classes/SDK/**/*'
     
     sdk.dependency 'MKBaseBleModule'
     sdk.dependency 'MKBaseMQTTModule'
@@ -90,24 +82,19 @@ TODO: Add long description of the pod here.
   
   s.subspec 'LoginManager' do |login|
     login.source_files = 'MKGatewayMiniTwo/Classes/LoginManager/**/*.{h,m}'
-    login.preserve_paths = 'MKGatewayMiniTwo/Classes/LoginManager/**/*'
   
     login.dependency 'MKIotCloudManager'
   end
   
   s.subspec 'ScannerModuleManager' do |scannerModule|
     scannerModule.source_files = 'MKGatewayMiniTwo/Classes/ScannerModuleManager/**/*.{h,m}'
-    scannerModule.preserve_paths = 'MKGatewayMiniTwo/Classes/ScannerModuleManager/**/*'
-  
-    scannerModule.dependency 'MKScannerCommonModule'
-  
+    
     scannerModule.dependency 'MKGatewayMiniTwo/SDK'
   end
   
   s.subspec 'Functions' do |functions|
     
     functions.source_files = 'MKGatewayMiniTwo/Classes/Functions/**/*.{h,m}'
-    functions.preserve_paths = 'MKGatewayMiniTwo/Classes/Functions/**/*'
     
     functions.dependency 'MKGatewayMiniTwo/SDK'
     functions.dependency 'MKGatewayMiniTwo/DatabaseManager'

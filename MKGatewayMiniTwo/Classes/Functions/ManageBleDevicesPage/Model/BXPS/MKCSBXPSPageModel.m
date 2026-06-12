@@ -39,6 +39,7 @@
     if (self = [super init]) {
         _title = [MKScannerDeviceModelManager shared].deviceName;
         _deviceBleInfo = [MKCSManageBleDevicesManager shared].deviceBleInfo;
+        _supportBatteryMode = YES;
         [self addNotes];
     }
     return self;
@@ -77,13 +78,31 @@
 }
 
 
-- (void)readConnectedStatusWithSucBlock:(void (^)(id returnData))sucBlock
-                            failedBlock:(void (^)(NSError *error))failedBlock {
+- (void)readDeviceDatasWithSucBlock:(void (^)(MKScannerBXPSReadModel *readModel))sucBlock
+                        failedBlock:(void (^)(NSError *error))failedBlock {
     [MKCSMQTTInterface cs_readBXPSConnectedStatusWithBleMacAddress:[MKCSManageBleDevicesManager shared].bleMac
                                                         macAddress:[MKScannerDeviceModelManager shared].macAddress
                                                              topic:[MKScannerDeviceModelManager shared].subscribedTopic
-                                                          sucBlock:sucBlock
-                                                       failedBlock:failedBlock];
+                                                          sucBlock:^(id  _Nonnull returnData) {
+        if ([returnData[@"data"][@"result_code"] integerValue] != 0) {
+            NSError *error = [[NSError alloc] initWithDomain:@"BXPButton"
+                                                        code:-999
+                                                    userInfo:@{@"errorInfo":@"Read Failed"}];
+            if (failedBlock) {
+                failedBlock(error);
+            }
+            return;
+        }
+        MKScannerBXPSReadModel *tempModel = [[MKScannerBXPSReadModel alloc] init];
+        if (returnData[@"data"][@"battery_level"]) {
+            tempModel.batteryLevel = [NSString stringWithFormat:@"%@",returnData[@"data"][@"battery_level"]];
+        }
+        tempModel.batteryVoltage = [NSString stringWithFormat:@"%@",returnData[@"data"][@"battery_v"]];
+        
+        if (sucBlock) {
+            sucBlock(tempModel);
+        }
+    }                                                  failedBlock:failedBlock];
 }
 
 - (void)disconnectWithSucBlock:(void (^)(id returnData))sucBlock
@@ -102,6 +121,44 @@
                                               topic:[MKScannerDeviceModelManager shared].subscribedTopic
                                            sucBlock:sucBlock
                                         failedBlock:failedBlock];
+}
+
+- (void)readBatteryAdvModeWithSucBlock:(void (^)(NSInteger mode))sucBlock
+                           failedBlock:(void (^)(NSError *error))failedBlock {
+    [MKCSMQTTInterface cs_readBXPSBatteryAdvModeWithBleMac:[MKCSManageBleDevicesManager shared].bleMac
+                                                macAddress:[MKScannerDeviceModelManager shared].macAddress
+                                                     topic:[MKScannerDeviceModelManager shared].subscribedTopic
+                                                  sucBlock:^(id  _Nonnull returnData) {
+        if ([returnData[@"data"][@"result_code"] integerValue] != 0) {
+            NSError *error = [[NSError alloc] initWithDomain:@"BXPButton"
+                                                        code:-999
+                                                    userInfo:@{@"errorInfo":@"Read Failed"}];
+            if (failedBlock) {
+                failedBlock(error);
+            }
+            return;
+        }
+        NSInteger battMode = [returnData[@"data"][@"batt_adv_mode"] integerValue];
+        if (sucBlock) {
+            sucBlock(battMode);
+        }
+    }
+                                               failedBlock:failedBlock];
+}
+
+- (void)configBatteryAdvMode:(NSInteger)mode
+                    sucBlock:(void (^)(void))sucBlock
+                 failedBlock:(void (^)(NSError *error))failedBlock {
+    [MKCSMQTTInterface cs_configBXPSBatteryAdvMode:mode
+                                            bleMac:[MKCSManageBleDevicesManager shared].bleMac
+                                        macAddress:[MKScannerDeviceModelManager shared].macAddress
+                                             topic:[MKScannerDeviceModelManager shared].subscribedTopic
+                                          sucBlock:^(id  _Nonnull returnData) {
+        if (sucBlock) {
+            sucBlock();
+        }
+    }
+                                       failedBlock:failedBlock];
 }
 
 #pragma mark - notes

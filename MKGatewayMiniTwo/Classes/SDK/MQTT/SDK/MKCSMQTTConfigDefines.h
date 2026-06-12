@@ -99,6 +99,11 @@ typedef NS_ENUM(NSInteger, mk_cs_filterByNanoBeaconAdvType) {
     mk_cs_filterByNanoBeaconAdvType_all
 };
 
+typedef NS_ENUM(NSInteger, mk_cs_bleScanMode) {
+    mk_cs_bleScanMode_active,
+    mk_cs_bleScanMode_passive,
+};
+
 
 @protocol cs_indicatorLightStatusProtocol <NSObject>
 
@@ -298,13 +303,14 @@ typedef NS_ENUM(NSInteger, mk_cs_filterByNanoBeaconAdvType) {
 
 @property (nonatomic, assign)BOOL timestamp;
 
+/// V2中无此参数
 @property (nonatomic, assign)BOOL rawData_advertising;
 
 /// V2中无此参数
 @property (nonatomic, assign)BOOL rawData_response;
 
 /// V2中有此参数
-@property (nonatomic, assign)BOOL parsed_data;
+@property (nonatomic, assign)BOOL adv_data;
 
 @end
 
@@ -351,5 +357,34 @@ typedef NS_ENUM(NSInteger, mk_cs_filterByNanoBeaconAdvType) {
 @protocol cs_advertiseBeaconV2Protocol <cs_advertiseBeaconProtocol>
 
 @property (nonatomic, assign)BOOL connectable;
+
+@end
+
+
+@protocol mk_cs_dataParsingSettingProtocol <NSObject>
+
+@property (nonatomic, assign)BOOL iBeacon;
+
+@property (nonatomic, assign)BOOL uid;
+
+@property (nonatomic, assign)BOOL url;
+
+@property (nonatomic, assign)BOOL tlm;
+
+@property (nonatomic, assign)BOOL deviceInfo;
+
+@property (nonatomic, assign)BOOL acc;
+
+@property (nonatomic, assign)BOOL th;
+
+@property (nonatomic, assign)BOOL button;
+
+@property (nonatomic, assign)BOOL sensor;
+
+@property (nonatomic, assign)BOOL pir;
+
+@property (nonatomic, assign)BOOL tof;
+
+@property (nonatomic, assign)BOOL nanoBeacon;
 
 @end

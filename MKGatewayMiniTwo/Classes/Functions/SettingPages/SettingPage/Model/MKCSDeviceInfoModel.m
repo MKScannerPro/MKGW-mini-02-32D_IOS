@@ -105,17 +105,15 @@
     cellModel7.value = self.wifiStaMac;
     [list addObject:cellModel7];
     
-    if ([MKScannerDeviceModelManager shared].isV2) {
-        MKScannerDeviceInfoModel *cellModel10 = [[MKScannerDeviceInfoModel alloc] init];
-        cellModel10.key = @"BLE Firmware version";
-        cellModel10.value = self.bleFirmware;
-        [list addObject:cellModel10];
-    }
-    
     MKScannerDeviceInfoModel *cellModel8 = [[MKScannerDeviceInfoModel alloc] init];
-    cellModel8.key = ([MKScannerDeviceModelManager shared].isV2 ? @"BLE MAC" : @"BT MAC");
-    cellModel8.value = self.btMac;
+    cellModel8.key = @"BLE Firmware version";
+    cellModel8.value = self.bleFirmware;
     [list addObject:cellModel8];
+    
+    MKScannerDeviceInfoModel *cellModel9 = [[MKScannerDeviceInfoModel alloc] init];
+    cellModel9.key = @"BLE MAC";
+    cellModel9.value = self.btMac;
+    [list addObject:cellModel9];
     
     return list;
 }

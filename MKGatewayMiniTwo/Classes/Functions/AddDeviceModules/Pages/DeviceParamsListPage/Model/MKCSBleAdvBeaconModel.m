@@ -24,6 +24,13 @@
 
 @implementation MKCSBleAdvBeaconModel
 
+- (instancetype)init {
+    if (self = [super init]) {
+        _supportRssi1m = YES;
+    }
+    return self;
+}
+
 - (void)readDataWithSucBlock:(void (^)(void))sucBlock failedBlock:(void (^)(NSError *error))failedBlock {
     dispatch_async(self.readQueue, ^{
         if (![self readAdvStatus]) {
@@ -54,7 +61,7 @@
             [self operationFailedBlockWithMsg:@"Read RSSI 1M Error" block:failedBlock];
             return;
         }
-        if (self.isV2) {
+        if (self.supportConnectable) {
             if (![self readConnectable]) {
                 [self operationFailedBlockWithMsg:@"Read Connectable Error" block:failedBlock];
                 return;
@@ -111,7 +118,7 @@
             [self operationFailedBlockWithMsg:@"Config RSSI 1M Error" block:failedBlock];
             return;
         }
-        if (self.isV2) {
+        if (self.supportConnectable) {
             if (![self configConnectable]) {
                 [self operationFailedBlockWithMsg:@"Config Connectable Error" block:failedBlock];
                 return;

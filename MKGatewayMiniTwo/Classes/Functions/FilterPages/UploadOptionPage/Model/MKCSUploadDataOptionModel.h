@@ -8,30 +8,28 @@
 
 #import <Foundation/Foundation.h>
 
-#import "MKScannerUploadDataOptionProtocol.h"
+#import "MKScannerUploadDataOptionV2Protocol.h"
 
 #import "MKCSMQTTConfigDefines.h"
 
 NS_ASSUME_NONNULL_BEGIN
 
-@interface MKCSUploadDataOptionModel : NSObject<MKScannerUploadDataOptionProtocol,cs_uploadDataOptionProtocol>
+@interface MKCSUploadDataOptionModel : NSObject<MKScannerUploadDataOptionV2Protocol,cs_uploadDataOptionProtocol>
 
 /// V2版本固件
 @property (nonatomic, assign)BOOL isV2;
 
 @property (nonatomic, assign)BOOL timestamp;
 
+/// V1中有此参数
 @property (nonatomic, assign)BOOL rawData_advertising;
 
-/// V2中无此参数
+/// V1中有此参数
 @property (nonatomic, assign)BOOL rawData_response;
 
 /// V2中有此参数
-@property (nonatomic, assign)BOOL parsed_data;
+@property (nonatomic, assign)BOOL adv_data;
 
-- (void)readDataWithSucBlock:(void (^)(void))sucBlock failedBlock:(void (^)(NSError *error))failedBlock;
-
-- (void)configDataWithSucBlock:(void (^)(void))sucBlock failedBlock:(void (^)(NSError *error))failedBlock;
 @end
 
 NS_ASSUME_NONNULL_END

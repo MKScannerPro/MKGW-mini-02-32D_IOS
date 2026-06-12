@@ -19,10 +19,6 @@ NS_ASSUME_NONNULL_BEGIN
 /// 0:过滤非加密类型TLM 1:过滤加密类型TLM 2:过滤所有TLM 
 @property (nonatomic, assign)NSInteger tlm;
 
-- (void)readDataWithSucBlock:(void (^)(void))sucBlock failedBlock:(void (^)(NSError *error))failedBlock;
-
-- (void)configDataWithSucBlock:(void (^)(void))sucBlock failedBlock:(void (^)(NSError *error))failedBlock;
-
 @end
 
 NS_ASSUME_NONNULL_END

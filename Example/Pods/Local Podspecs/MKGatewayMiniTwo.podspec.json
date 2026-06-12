@@ -41,7 +41,6 @@
     {
       "name": "Target",
       "source_files": "MKGatewayMiniTwo/Classes/Target/**/*.{h,m}",
-      "preserve_paths": "MKGatewayMiniTwo/Classes/Target/**/*",
       "dependencies": {
         "MKGatewayMiniTwo/Functions": [
 
@@ -51,7 +50,6 @@
     {
       "name": "CTMediator",
       "source_files": "MKGatewayMiniTwo/Classes/CTMediator/**/*.{h,m}",
-      "preserve_paths": "MKGatewayMiniTwo/Classes/CTMediator/**/*",
       "dependencies": {
         "CTMediator": [
 
@@ -61,11 +59,7 @@
     {
       "name": "DatabaseManager",
       "source_files": "MKGatewayMiniTwo/Classes/DatabaseManager/**/*.{h,m}",
-      "preserve_paths": "MKGatewayMiniTwo/Classes/DatabaseManager/**/*",
       "dependencies": {
-        "MKGatewayMiniTwo/SDK": [
-
-        ],
         "FMDB": [
 
         ],
@@ -77,11 +71,7 @@
     {
       "name": "DeviceModel",
       "source_files": "MKGatewayMiniTwo/Classes/DeviceModel/**/*.{h,m}",
-      "preserve_paths": "MKGatewayMiniTwo/Classes/DeviceModel/**/*",
       "dependencies": {
-        "MKBaseModuleLibrary": [
-
-        ],
         "MKGatewayMiniTwo/SDK": [
 
         ]
@@ -90,7 +80,6 @@
     {
       "name": "SDK",
       "source_files": "MKGatewayMiniTwo/Classes/SDK/**/*.{h,m}",
-      "preserve_paths": "MKGatewayMiniTwo/Classes/SDK/**/*",
       "dependencies": {
         "MKBaseBleModule": [
 
@@ -103,7 +92,6 @@
     {
       "name": "LoginManager",
       "source_files": "MKGatewayMiniTwo/Classes/LoginManager/**/*.{h,m}",
-      "preserve_paths": "MKGatewayMiniTwo/Classes/LoginManager/**/*",
       "dependencies": {
         "MKIotCloudManager": [
 
@@ -113,11 +101,7 @@
     {
       "name": "ScannerModuleManager",
       "source_files": "MKGatewayMiniTwo/Classes/ScannerModuleManager/**/*.{h,m}",
-      "preserve_paths": "MKGatewayMiniTwo/Classes/ScannerModuleManager/**/*",
       "dependencies": {
-        "MKScannerCommonModule": [
-
-        ],
         "MKGatewayMiniTwo/SDK": [
 
         ]
@@ -126,7 +110,6 @@
     {
       "name": "Functions",
       "source_files": "MKGatewayMiniTwo/Classes/Functions/**/*.{h,m}",
-      "preserve_paths": "MKGatewayMiniTwo/Classes/Functions/**/*",
       "dependencies": {
         "MKGatewayMiniTwo/SDK": [
 
@@ -134,10 +117,10 @@
         "MKGatewayMiniTwo/DatabaseManager": [
 
         ],
-        "MKGatewayMiniTwo/CTMediator": [
+        "MKGatewayMiniTwo/DeviceModel": [
 
         ],
-        "MKGatewayMiniTwo/DeviceModel": [
+        "MKGatewayMiniTwo/CTMediator": [
 
         ],
         "MKGatewayMiniTwo/LoginManager": [

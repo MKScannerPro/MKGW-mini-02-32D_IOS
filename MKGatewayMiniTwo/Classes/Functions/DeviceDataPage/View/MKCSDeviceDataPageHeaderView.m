@@ -176,7 +176,7 @@
 #pragma mark - getter
 - (UIButton *)uploadButton {
     if (!_uploadButton) {
-        _uploadButton = [MKCustomUIAdopter customButtonWithTitle:@"Filter and upload"
+        _uploadButton = [MKCustomUIAdopter customButtonWithTitle:@"Scanner and Upload Option"
                                                           target:self
                                                           action:@selector(uploadButtonPressed)];
     }
