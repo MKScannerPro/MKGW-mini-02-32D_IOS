@@ -373,7 +373,7 @@ MKScannerFilterCellDelegate>
 - (void)loadSection4Datas {
     MKNormalTextCellModel *cellModel1 = [[MKNormalTextCellModel alloc] init];
     cellModel1.showRightIcon = YES;
-    cellModel1.leftMsg = @"Upload Data Option";
+    cellModel1.leftMsg = @"Data Upload Option";
     cellModel1.methodName = @"uploadDataOption";
     [self.section4List addObject:cellModel1];
     
