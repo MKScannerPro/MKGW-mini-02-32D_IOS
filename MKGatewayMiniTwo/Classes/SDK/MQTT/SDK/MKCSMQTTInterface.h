@@ -2163,6 +2163,22 @@ NS_ASSUME_NONNULL_BEGIN
                                 sucBlock:(void (^)(id returnData))sucBlock
                              failedBlock:(void (^)(NSError *error))failedBlock;
 
+/// BXP-S Buzzer Remote Reminder.
+/// @param bleMacAddress The mac address of the target bluetooth device.(e.g.AABBCCDDEEFF)
+/// @param ringTime ring time, 1 x s ~ 600 x s.
+/// @param ringInterval ring interval, 1 x 100ms ~ 100 x 100ms.
+/// @param macAddress WIFI_STA Mac address of the device(e.g.AABBCCDDEEFF)
+/// @param topic topic 1-128 Characters
+/// @param sucBlock Success callback
+/// @param failedBlock Failed callback
++ (void)cs_bxpSBuzzerRemoteReminderWithBleMac:(NSString *)bleMacAddress
+                                     ringTime:(NSInteger)ringTime
+                                 ringInterval:(NSInteger)ringInterval
+                                   macAddress:(NSString *)macAddress
+                                        topic:(NSString *)topic
+                                     sucBlock:(void (^)(id returnData))sucBlock
+                                  failedBlock:(void (^)(NSError *error))failedBlock;
+
 /// BXP-S Battery ADV Mode.(BXP-S V2)
 /// @param bleMacAddress The mac address of the target bluetooth device.(e.g.AABBCCDDEEFF)
 /// @param macAddress WIFI_STA Mac address of the device(e.g.AABBCCDDEEFF)

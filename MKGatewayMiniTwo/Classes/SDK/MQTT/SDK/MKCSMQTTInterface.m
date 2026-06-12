@@ -5585,6 +5585,46 @@
                                failedBlock:failedBlock];
 }
 
++ (void)cs_bxpSBuzzerRemoteReminderWithBleMac:(NSString *)bleMacAddress
+                                     ringTime:(NSInteger)ringTime
+                                 ringInterval:(NSInteger)ringInterval
+                                   macAddress:(NSString *)macAddress
+                                        topic:(NSString *)topic
+                                     sucBlock:(void (^)(id returnData))sucBlock
+                                  failedBlock:(void (^)(NSError *error))failedBlock {
+    NSString *checkMsg = [self checkMacAddress:macAddress topic:topic];
+    if (ValidStr(checkMsg)) {
+        [self operationFailedBlockWithMsg:checkMsg failedBlock:failedBlock];
+        return;
+    }
+    if (!ValidStr(bleMacAddress) || bleMacAddress.length != 12 || ![bleMacAddress regularExpressions:isHexadecimal]) {
+        [self operationFailedBlockWithMsg:checkMsg failedBlock:failedBlock];
+        return;
+    }
+    if (ringTime < 1 || ringTime > 600 || ringInterval < 1 || ringInterval > 100) {
+        [self operationFailedBlockWithMsg:checkMsg failedBlock:failedBlock];
+        return;
+    }
+    NSDictionary *data = @{
+        @"msg_id":@(1533),
+        @"device_info":@{
+                @"mac":macAddress
+        },
+        @"data":@{
+            @"mac":bleMacAddress,
+            @"ring_time":@(ringTime * 10),
+            @"ring_interval":@(ringInterval * 100)
+        }
+    };
+    
+    [[MKCSMQTTDataManager shared] sendData:data
+                                     topic:topic
+                                macAddress:macAddress
+                                    taskID:mk_cs_server_taskBXPSBuzzerRemoteReminderOperation
+                                  sucBlock:sucBlock
+                               failedBlock:failedBlock];
+}
+
 + (void)cs_readBXPSBatteryAdvModeWithBleMac:(NSString *)bleMacAddress
                                  macAddress:(NSString *)macAddress
                                       topic:(NSString *)topic
