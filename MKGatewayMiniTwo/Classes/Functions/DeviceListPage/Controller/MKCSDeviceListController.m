@@ -392,6 +392,11 @@ MKScannerDeviceModelDelegate>
     }
 }
 
+- (void)deviceConnectTimeout {
+    [self.loadingView hidden];
+    self.defaultTitle = @"Connect Failed";
+}
+
 - (void)receiveDeviceLwtMessage:(NSNotification *)note {
     NSDictionary *user = note.userInfo;
     if (!ValidDict(user) || self.dataList.count == 0) {
@@ -618,6 +623,10 @@ MKScannerDeviceModelDelegate>
     [[NSNotificationCenter defaultCenter] addObserver:self
                                              selector:@selector(reloadDeviceTopics)
                                                  name:@"mk_cs_needReloadTopicsNotification"
+                                               object:nil];
+    [[NSNotificationCenter defaultCenter] addObserver:self
+                                             selector:@selector(deviceConnectTimeout)
+                                                 name:@"MKCSMQTTServerConnectFailedNotification"
                                                object:nil];
 }
 
