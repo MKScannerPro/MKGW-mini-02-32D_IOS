@@ -19,8 +19,7 @@
 #import "MKCustomUIAdopter.h"
 #import "MKAlertView.h"
 
-#import "MKIoTCloudAccountLoginAlertView.h"
-#import "MKIoTLoginService.h"
+#import <MKIotDMApp/MKIDMLoginManager.h>
 
 #import "MKNetworkManager.h"
 
@@ -37,8 +36,6 @@
 #import "MKCSDeviceDatabaseManager.h"
 
 #import "CTMediator+MKCSAdd.h"
-
-#import "MKCSUserLoginManager.h"
 
 #import "MKCSMQTTInterface.h"
 
@@ -465,18 +462,24 @@ MKScannerDeviceModelDelegate>
         [self.view showCentralToast:@"Add devices first"];
         return;
     }
-    if (ValidStr([MKCSUserLoginManager shared].password)) {
-        //已经登陆过
-        [self login:[MKCSUserLoginManager shared].isHome username:[MKCSUserLoginManager shared].username password:[MKCSUserLoginManager shared].password];
+
+    @weakify(self);
+    if ([MKIDMLoginManager sharedManager].isLoggedIn) {
+        // 已登录，直接进入同步页
+        MKCSSyncDeviceController *vc = [[MKCSSyncDeviceController alloc] init];
+        vc.deviceList = self.dataList;
+        [self.navigationController pushViewController:vc animated:YES];
         return;
     }
-    MKIoTCloudAccountLoginAlertViewModel *viewModel = [[MKIoTCloudAccountLoginAlertViewModel alloc] init];
-    viewModel.account = [MKCSUserLoginManager shared].username;
-    viewModel.isHome = [MKCSUserLoginManager shared].isHome;
-    viewModel.password = [MKCSUserLoginManager shared].password;
-    MKIoTCloudAccountLoginAlertView *alertView = [[MKIoTCloudAccountLoginAlertView alloc] init];
-    [alertView showViewWithModel:viewModel completeBlock:^(NSString * _Nonnull account, NSString * _Nonnull password, BOOL isHome) {
-        [self login:isHome username:account password:password];
+
+    // 未登录，弹登录框，登录成功后再进入同步页
+    [[MKIDMLoginManager sharedManager] showLoginFromViewController:self
+                                                  navigateToTabBar:NO
+                                                        completion:^{
+        @strongify(self);
+        MKCSSyncDeviceController *vc = [[MKCSSyncDeviceController alloc] init];
+        vc.deviceList = self.dataList;
+        [self.navigationController pushViewController:vc animated:YES];
     }];
 }
 
@@ -630,21 +633,6 @@ MKScannerDeviceModelDelegate>
                                                object:nil];
 }
 
-- (void)login:(BOOL)isHome username:(NSString *)username password:(NSString *)password {
-    [[MKHudManager share] showHUDWithTitle:@"Login..." inView:self.view isPenetration:NO];
-    [[MKIoTLoginService share] loginWithUsername:username password:password isHome:isHome sucBlock:^(id returnData) {
-        [[MKHudManager share] hide];
-        [[MKCSUserLoginManager shared] syncLoginDataWithHome:isHome username:username password:password];
-        MKCSSyncDeviceController *vc = [[MKCSSyncDeviceController alloc] init];
-        vc.deviceList = self.dataList;
-        vc.token = SafeStr(returnData[@"data"][@"access_token"]);
-        [self.navigationController pushViewController:vc animated:YES];
-    } failBlock:^(NSError *error) {
-        [[MKHudManager share] hide];
-        [self.view showCentralToast:error.userInfo[@"errorInfo"]];
-    }];
-}
-
 #pragma mark - 定时刷新
 
 - (void)needRefreshList {
@@ -681,12 +669,6 @@ MKScannerDeviceModelDelegate>
     self.defaultTitle = @"MKScannerPro";
     [self.rightButton setImage:LOADICON(@"MKGatewayMiniTwo", @"MKCSDeviceListController", @"cs_menuIcon.png") forState:UIControlStateNormal];
     [self.view addSubview:self.footerView];
-    [self.footerView mas_remakeConstraints:^(MASConstraintMaker *make) {
-        make.left.mas_equalTo(0);
-        make.right.mas_equalTo(0);
-        make.bottom.equalTo(self.view).offset(-kSafeAreaHeight);
-        make.height.mas_equalTo(60.f);
-    }];
     [self.footerView mas_remakeConstraints:^(MASConstraintMaker *make) {
         make.left.mas_equalTo(0);
         make.right.mas_equalTo(0);

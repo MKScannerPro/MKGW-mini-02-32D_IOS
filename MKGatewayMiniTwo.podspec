@@ -80,12 +80,6 @@ TODO: Add long description of the pod here.
     
   end
   
-  s.subspec 'LoginManager' do |login|
-    login.source_files = 'MKGatewayMiniTwo/Classes/LoginManager/**/*.{h,m}'
-  
-    login.dependency 'MKIotCloudManager'
-  end
-  
   s.subspec 'ScannerModuleManager' do |scannerModule|
     scannerModule.source_files = 'MKGatewayMiniTwo/Classes/ScannerModuleManager/**/*.{h,m}'
     
@@ -100,9 +94,8 @@ TODO: Add long description of the pod here.
     functions.dependency 'MKGatewayMiniTwo/DatabaseManager'
     functions.dependency 'MKGatewayMiniTwo/DeviceModel'
     functions.dependency 'MKGatewayMiniTwo/CTMediator'
-    functions.dependency 'MKGatewayMiniTwo/LoginManager'
     functions.dependency 'MKGatewayMiniTwo/ScannerModuleManager'
-    
+    functions.dependency 'MKIotDMApp/LoginManager'
   end
   
 end

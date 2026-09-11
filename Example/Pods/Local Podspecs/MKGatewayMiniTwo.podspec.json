@@ -1,0 +1,126 @@
+{
+  "name": "MKGatewayMiniTwo",
+  "version": "0.0.1",
+  "summary": "A short description of MKGatewayMiniTwo.",
+  "description": "TODO: Add long description of the pod here.",
+  "homepage": "https://github.com/lovexiaoxia/MKGatewayMiniTwo",
+  "license": {
+    "type": "MIT",
+    "file": "LICENSE"
+  },
+  "authors": {
+    "lovexiaoxia": "aadyx2007@163.com"
+  },
+  "source": {
+    "git": "https://github.com/lovexiaoxia/MKGatewayMiniTwo.git",
+    "tag": "0.0.1"
+  },
+  "platforms": {
+    "ios": "18.0"
+  },
+  "resource_bundles": {
+    "MKGatewayMiniTwo": [
+      "MKGatewayMiniTwo/Assets/*.png"
+    ]
+  },
+  "dependencies": {
+    "MLInputDodger": [
+
+    ],
+    "MKBaseModuleLibrary": [
+
+    ],
+    "MKCustomUIModule": [
+
+    ],
+    "MKScannerCommonModule": [
+
+    ]
+  },
+  "subspecs": [
+    {
+      "name": "Target",
+      "source_files": "MKGatewayMiniTwo/Classes/Target/**/*.{h,m}",
+      "dependencies": {
+        "MKGatewayMiniTwo/Functions": [
+
+        ]
+      }
+    },
+    {
+      "name": "CTMediator",
+      "source_files": "MKGatewayMiniTwo/Classes/CTMediator/**/*.{h,m}",
+      "dependencies": {
+        "CTMediator": [
+
+        ]
+      }
+    },
+    {
+      "name": "DatabaseManager",
+      "source_files": "MKGatewayMiniTwo/Classes/DatabaseManager/**/*.{h,m}",
+      "dependencies": {
+        "FMDB": [
+
+        ],
+        "MKGatewayMiniTwo/DeviceModel": [
+
+        ]
+      }
+    },
+    {
+      "name": "DeviceModel",
+      "source_files": "MKGatewayMiniTwo/Classes/DeviceModel/**/*.{h,m}",
+      "dependencies": {
+        "MKGatewayMiniTwo/SDK": [
+
+        ]
+      }
+    },
+    {
+      "name": "SDK",
+      "source_files": "MKGatewayMiniTwo/Classes/SDK/**/*.{h,m}",
+      "dependencies": {
+        "MKBaseBleModule": [
+
+        ],
+        "MKBaseMQTTModule": [
+
+        ]
+      }
+    },
+    {
+      "name": "ScannerModuleManager",
+      "source_files": "MKGatewayMiniTwo/Classes/ScannerModuleManager/**/*.{h,m}",
+      "dependencies": {
+        "MKGatewayMiniTwo/SDK": [
+
+        ]
+      }
+    },
+    {
+      "name": "Functions",
+      "source_files": "MKGatewayMiniTwo/Classes/Functions/**/*.{h,m}",
+      "dependencies": {
+        "MKGatewayMiniTwo/SDK": [
+
+        ],
+        "MKGatewayMiniTwo/DatabaseManager": [
+
+        ],
+        "MKGatewayMiniTwo/DeviceModel": [
+
+        ],
+        "MKGatewayMiniTwo/CTMediator": [
+
+        ],
+        "MKGatewayMiniTwo/ScannerModuleManager": [
+
+        ],
+        "MKIotDMApp/LoginManager": [
+
+        ]
+      }
+    }
+  ]
+}
