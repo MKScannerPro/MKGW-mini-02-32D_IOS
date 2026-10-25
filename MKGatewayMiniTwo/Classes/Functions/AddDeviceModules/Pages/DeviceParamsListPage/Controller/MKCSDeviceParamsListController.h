@@ -6,7 +6,7 @@
 //  Copyright © 2024 aadyx2007@163.com. All rights reserved.
 //
 
-#import <MKScannerCommonModule/MKScannerBleBaseController.h>
+#import "MKScannerBleBaseController.h"
 
 NS_ASSUME_NONNULL_BEGIN
 
