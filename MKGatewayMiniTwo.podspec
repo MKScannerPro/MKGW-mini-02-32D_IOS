@@ -8,7 +8,7 @@
 
 Pod::Spec.new do |s|
   s.name             = 'MKGatewayMiniTwo'
-  s.version          = '0.0.1'
+  s.version          = '1.0.7'
   s.summary          = 'A short description of MKGatewayMiniTwo.'
 
 # This description is used to generate tags and improve search results.
