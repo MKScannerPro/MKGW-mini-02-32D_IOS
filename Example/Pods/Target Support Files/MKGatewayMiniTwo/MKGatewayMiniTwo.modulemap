@@ -1,6 +1,0 @@
-framework module MKGatewayMiniTwo {
-  umbrella header "MKGatewayMiniTwo-umbrella.h"
-
-  export *
-  module * { export * }
-}

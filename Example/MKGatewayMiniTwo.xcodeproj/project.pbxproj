@@ -9,7 +9,6 @@
 /* Begin PBXBuildFile section */
 		001431A52CD47D53005A431B /* MKCSTestController.m in Sources */ = {isa = PBXBuildFile; fileRef = 001431A42CD47D53005A431B /* MKCSTestController.m */; };
 		0098F0B93064BA3C007B6D5B /* SceneDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = 0098F0B83064BA3C007B6D5B /* SceneDelegate.m */; };
-		15E92D0451BBE038B27E4576 /* Pods_MKGatewayMiniTwo_Example.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = CAB85C5EBF164AC4CE363B97 /* Pods_MKGatewayMiniTwo_Example.framework */; };
 		6003F58E195388D20070C39A /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 6003F58D195388D20070C39A /* Foundation.framework */; };
 		6003F590195388D20070C39A /* CoreGraphics.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 6003F58F195388D20070C39A /* CoreGraphics.framework */; };
 		6003F592195388D20070C39A /* UIKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 6003F591195388D20070C39A /* UIKit.framework */; };
@@ -39,7 +38,6 @@
 		001431A42CD47D53005A431B /* MKCSTestController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MKCSTestController.m; sourceTree = "<group>"; };
 		0098F0B73064BA3C007B6D5B /* SceneDelegate.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SceneDelegate.h; sourceTree = "<group>"; };
 		0098F0B83064BA3C007B6D5B /* SceneDelegate.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = SceneDelegate.m; sourceTree = "<group>"; };
-		2AC1096657F10E3B7EAC62F6 /* Pods-MKGatewayMiniTwo_Example.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-MKGatewayMiniTwo_Example.debug.xcconfig"; path = "Target Support Files/Pods-MKGatewayMiniTwo_Example/Pods-MKGatewayMiniTwo_Example.debug.xcconfig"; sourceTree = "<group>"; };
 		307641DE7BED08A0549D4BDE /* LICENSE */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text; name = LICENSE; path = ../LICENSE; sourceTree = "<group>"; };
 		4E5DA95B377F9899A11A884D /* README.md */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = net.daringfireball.markdown; name = README.md; path = ../README.md; sourceTree = "<group>"; };
 		6003F58A195388D20070C39A /* MKGatewayMiniTwo_Example.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MKGatewayMiniTwo_Example.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -57,11 +55,7 @@
 		6003F5B9195388D20070C39A /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		6003F5BB195388D20070C39A /* Tests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Tests.m; sourceTree = "<group>"; };
 		606FC2411953D9B200FFA9A0 /* Tests-Prefix.pch */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "Tests-Prefix.pch"; sourceTree = "<group>"; };
-		714B3D7EE063C79C15CD5596 /* Pods-MKGatewayMiniTwo_Example.adhoc.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-MKGatewayMiniTwo_Example.adhoc.xcconfig"; path = "Target Support Files/Pods-MKGatewayMiniTwo_Example/Pods-MKGatewayMiniTwo_Example.adhoc.xcconfig"; sourceTree = "<group>"; };
 		71719F9E1E33DC2100824A3D /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
-		76F59BBEF0D229C721401C2B /* MKGatewayMiniTwo.podspec */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text; name = MKGatewayMiniTwo.podspec; path = ../MKGatewayMiniTwo.podspec; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.ruby; };
-		CAB85C5EBF164AC4CE363B97 /* Pods_MKGatewayMiniTwo_Example.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_MKGatewayMiniTwo_Example.framework; sourceTree = BUILT_PRODUCTS_DIR; };
-		EE0C9B474AD2C0D56D322ED2 /* Pods-MKGatewayMiniTwo_Example.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-MKGatewayMiniTwo_Example.release.xcconfig"; path = "Target Support Files/Pods-MKGatewayMiniTwo_Example/Pods-MKGatewayMiniTwo_Example.release.xcconfig"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -72,7 +66,6 @@
 				6003F590195388D20070C39A /* CoreGraphics.framework in Frameworks */,
 				6003F592195388D20070C39A /* UIKit.framework in Frameworks */,
 				6003F58E195388D20070C39A /* Foundation.framework in Frameworks */,
-				15E92D0451BBE038B27E4576 /* Pods_MKGatewayMiniTwo_Example.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -101,12 +94,11 @@
 		6003F581195388D10070C39A = {
 			isa = PBXGroup;
 			children = (
-				60FF7A9C1954A5C5007DD14C /* Podspec Metadata */,
+				60FF7A9C1954A5C5007DD14C /* Project Files */,
 				6003F593195388D20070C39A /* Example for MKGatewayMiniTwo */,
 				6003F5B5195388D20070C39A /* Tests */,
 				6003F58C195388D20070C39A /* Frameworks */,
 				6003F58B195388D20070C39A /* Products */,
-				FE9FD38D632BAC5DFA2689F8 /* Pods */,
 			);
 			sourceTree = "<group>";
 		};
@@ -126,7 +118,6 @@
 				6003F58F195388D20070C39A /* CoreGraphics.framework */,
 				6003F591195388D20070C39A /* UIKit.framework */,
 				6003F5AF195388D20070C39A /* XCTest.framework */,
-				CAB85C5EBF164AC4CE363B97 /* Pods_MKGatewayMiniTwo_Example.framework */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
@@ -175,24 +166,13 @@
 			name = "Supporting Files";
 			sourceTree = "<group>";
 		};
-		60FF7A9C1954A5C5007DD14C /* Podspec Metadata */ = {
+		60FF7A9C1954A5C5007DD14C /* Project Files */ = {
 			isa = PBXGroup;
 			children = (
-				76F59BBEF0D229C721401C2B /* MKGatewayMiniTwo.podspec */,
 				4E5DA95B377F9899A11A884D /* README.md */,
 				307641DE7BED08A0549D4BDE /* LICENSE */,
 			);
-			name = "Podspec Metadata";
-			sourceTree = "<group>";
-		};
-		FE9FD38D632BAC5DFA2689F8 /* Pods */ = {
-			isa = PBXGroup;
-			children = (
-				2AC1096657F10E3B7EAC62F6 /* Pods-MKGatewayMiniTwo_Example.debug.xcconfig */,
-				EE0C9B474AD2C0D56D322ED2 /* Pods-MKGatewayMiniTwo_Example.release.xcconfig */,
-				714B3D7EE063C79C15CD5596 /* Pods-MKGatewayMiniTwo_Example.adhoc.xcconfig */,
-			);
-			path = Pods;
+			name = "Project Files";
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -202,17 +182,18 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 6003F5BF195388D20070C39A /* Build configuration list for PBXNativeTarget "MKGatewayMiniTwo_Example" */;
 			buildPhases = (
-				9F2AC042CFF8724001DC2234 /* [CP] Check Pods Manifest.lock */,
 				6003F586195388D20070C39A /* Sources */,
 				6003F587195388D20070C39A /* Frameworks */,
 				6003F588195388D20070C39A /* Resources */,
-				DEC01ED6AD026456FE8843DC /* [CP] Copy Pods Resources */,
 			);
 			buildRules = (
 			);
 			dependencies = (
 			);
-			name = MKGatewayMiniTwo_Example;
+			packageProductDependencies = (
+			AA0000000000000000000002 /* MKGatewayMiniTwo */,
+		);
+		name = MKGatewayMiniTwo_Example;
 			productName = MKGatewayMiniTwo;
 			productReference = 6003F58A195388D20070C39A /* MKGatewayMiniTwo_Example.app */;
 			productType = "com.apple.product-type.application";
@@ -263,6 +244,9 @@
 				Base,
 			);
 			mainGroup = 6003F581195388D10070C39A;
+		packageReferences = (
+			AA0000000000000000000001 /* XCLocalSwiftPackageReference "../" */,
+		);
 			productRefGroup = 6003F58B195388D20070C39A /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
@@ -295,64 +279,6 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXShellScriptBuildPhase section */
-		9F2AC042CFF8724001DC2234 /* [CP] Check Pods Manifest.lock */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-			);
-			inputPaths = (
-				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
-				"${PODS_ROOT}/Manifest.lock",
-			);
-			name = "[CP] Check Pods Manifest.lock";
-			outputFileListPaths = (
-			);
-			outputPaths = (
-				"$(DERIVED_FILE_DIR)/Pods-MKGatewayMiniTwo_Example-checkManifestLockResult.txt",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
-			showEnvVarsInLog = 0;
-		};
-		DEC01ED6AD026456FE8843DC /* [CP] Copy Pods Resources */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-MKGatewayMiniTwo_Example/Pods-MKGatewayMiniTwo_Example-resources.sh",
-				"${PODS_CONFIGURATION_BUILD_DIR}/FMDB/FMDB_Privacy.bundle",
-				"${PODS_ROOT}/MJRefresh/MJRefresh/MJRefresh.bundle",
-				"${PODS_CONFIGURATION_BUILD_DIR}/MJRefresh/MJRefresh.Privacy.bundle",
-				"${PODS_CONFIGURATION_BUILD_DIR}/MKBaseModuleLibrary/MKBaseModuleLibrary.bundle",
-				"${PODS_CONFIGURATION_BUILD_DIR}/MKCustomUIModule/MKCustomUIModule.bundle",
-				"${PODS_CONFIGURATION_BUILD_DIR}/MKGatewayMiniTwo/MKGatewayMiniTwo.bundle",
-				"${PODS_CONFIGURATION_BUILD_DIR}/MKIotDMApp/MKIotDMApp.bundle",
-				"${PODS_CONFIGURATION_BUILD_DIR}/MKScannerCommonModule/MKScannerCommonModule.bundle",
-				"${PODS_ROOT}/MLInputDodger/Classes/MLInputDodger.bundle",
-				"${PODS_CONFIGURATION_BUILD_DIR}/Toast/Toast.bundle",
-			);
-			name = "[CP] Copy Pods Resources";
-			outputPaths = (
-				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/FMDB_Privacy.bundle",
-				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/MJRefresh.bundle",
-				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/MJRefresh.Privacy.bundle",
-				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/MKBaseModuleLibrary.bundle",
-				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/MKCustomUIModule.bundle",
-				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/MKGatewayMiniTwo.bundle",
-				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/MKIotDMApp.bundle",
-				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/MKScannerCommonModule.bundle",
-				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/MLInputDodger.bundle",
-				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/Toast.bundle",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-MKGatewayMiniTwo_Example/Pods-MKGatewayMiniTwo_Example-resources.sh\"\n";
-			showEnvVarsInLog = 0;
-		};
 /* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
@@ -411,6 +337,20 @@
 		};
 /* End PBXVariantGroup section */
 
+/* Begin XCLocalSwiftPackageReference section */
+	AA0000000000000000000001 /* XCLocalSwiftPackageReference "../" */ = {
+		isa = XCLocalSwiftPackageReference;
+		relativePath = "../";
+	};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+	AA0000000000000000000002 /* MKGatewayMiniTwo */ = {
+		isa = XCSwiftPackageProductDependency;
+		productName = MKGatewayMiniTwo;
+	};
+/* End XCSwiftPackageProductDependency section */
+
 /* Begin XCBuildConfiguration section */
 		00D291A52CD8634100B713C2 /* adhoc */ = {
 			isa = XCBuildConfiguration;
@@ -454,7 +394,6 @@
 		};
 		00D291A62CD8634100B713C2 /* adhoc */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 714B3D7EE063C79C15CD5596 /* Pods-MKGatewayMiniTwo_Example.adhoc.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				DEVELOPMENT_TEAM = R558LEUW2T;
@@ -463,7 +402,7 @@
 				INFOPLIST_FILE = "MKGatewayMiniTwo/MKGatewayMiniTwo-Info.plist";
 				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				MODULE_NAME = ExampleApp;
-				PRODUCT_BUNDLE_IDENTIFIER = "org.cocoapods.demo.${PRODUCT_NAME:rfc1034identifier}";
+				PRODUCT_BUNDLE_IDENTIFIER = "com.mokowuhan.mkgatewayminitwo";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_VERSION = 4.0;
 				WRAPPER_EXTENSION = app;
@@ -486,7 +425,7 @@
 					"$(inherited)",
 				);
 				INFOPLIST_FILE = "Tests/Tests-Info.plist";
-				PRODUCT_BUNDLE_IDENTIFIER = "org.cocoapods.demo.${PRODUCT_NAME:rfc1034identifier}";
+				PRODUCT_BUNDLE_IDENTIFIER = "com.mokowuhan.mkgatewayminitwo";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_VERSION = 4.0;
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/MKGatewayMiniTwo_Example.app/MKGatewayMiniTwo_Example";
@@ -569,7 +508,6 @@
 		};
 		6003F5C0195388D20070C39A /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 2AC1096657F10E3B7EAC62F6 /* Pods-MKGatewayMiniTwo_Example.debug.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				DEVELOPMENT_TEAM = R558LEUW2T;
@@ -578,7 +516,7 @@
 				INFOPLIST_FILE = "MKGatewayMiniTwo/MKGatewayMiniTwo-Info.plist";
 				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				MODULE_NAME = ExampleApp;
-				PRODUCT_BUNDLE_IDENTIFIER = "org.cocoapods.demo.${PRODUCT_NAME:rfc1034identifier}";
+				PRODUCT_BUNDLE_IDENTIFIER = "com.mokowuhan.mkgatewayminitwo";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_VERSION = 4.0;
 				WRAPPER_EXTENSION = app;
@@ -587,7 +525,6 @@
 		};
 		6003F5C1195388D20070C39A /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = EE0C9B474AD2C0D56D322ED2 /* Pods-MKGatewayMiniTwo_Example.release.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				DEVELOPMENT_TEAM = R558LEUW2T;
@@ -596,7 +533,7 @@
 				INFOPLIST_FILE = "MKGatewayMiniTwo/MKGatewayMiniTwo-Info.plist";
 				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				MODULE_NAME = ExampleApp;
-				PRODUCT_BUNDLE_IDENTIFIER = "org.cocoapods.demo.${PRODUCT_NAME:rfc1034identifier}";
+				PRODUCT_BUNDLE_IDENTIFIER = "com.mokowuhan.mkgatewayminitwo";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_VERSION = 4.0;
 				WRAPPER_EXTENSION = app;
@@ -619,7 +556,7 @@
 					"$(inherited)",
 				);
 				INFOPLIST_FILE = "Tests/Tests-Info.plist";
-				PRODUCT_BUNDLE_IDENTIFIER = "org.cocoapods.demo.${PRODUCT_NAME:rfc1034identifier}";
+				PRODUCT_BUNDLE_IDENTIFIER = "com.mokowuhan.mkgatewayminitwo";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_VERSION = 4.0;
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/MKGatewayMiniTwo_Example.app/MKGatewayMiniTwo_Example";
@@ -639,7 +576,7 @@
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				GCC_PREFIX_HEADER = "Tests/Tests-Prefix.pch";
 				INFOPLIST_FILE = "Tests/Tests-Info.plist";
-				PRODUCT_BUNDLE_IDENTIFIER = "org.cocoapods.demo.${PRODUCT_NAME:rfc1034identifier}";
+				PRODUCT_BUNDLE_IDENTIFIER = "com.mokowuhan.mkgatewayminitwo";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_VERSION = 4.0;
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/MKGatewayMiniTwo_Example.app/MKGatewayMiniTwo_Example";

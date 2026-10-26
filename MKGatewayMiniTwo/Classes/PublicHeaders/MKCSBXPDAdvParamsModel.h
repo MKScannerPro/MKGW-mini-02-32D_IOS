@@ -1,0 +1,1 @@
+../Functions/ManageBleDevicesPage/Model/BXPD/MKCSBXPDAdvParamsModel.h
