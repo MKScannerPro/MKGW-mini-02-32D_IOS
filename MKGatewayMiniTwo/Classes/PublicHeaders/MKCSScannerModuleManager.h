@@ -1,1 +1,0 @@
-../ScannerModuleManager/MKCSScannerModuleManager.h

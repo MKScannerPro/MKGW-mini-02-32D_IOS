@@ -1,1 +1,0 @@
-../Target/Target_ScannerPro_GatewayMiniTwo_Module.h
