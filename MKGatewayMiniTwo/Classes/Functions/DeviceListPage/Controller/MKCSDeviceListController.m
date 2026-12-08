@@ -29,11 +29,11 @@
 
 #import "MKCSDeviceModel.h"
 
-#import "MKCSMQTTServerManager.h"
+#import "MKScannerMQTTServerManager.h"
 
 #import "MKCSMQTTDataManager.h"
 
-#import "MKCSDeviceDatabaseManager.h"
+#import "MKScannerDeviceDatabaseManager.h"
 
 #import "CTMediator+MKCSAdd.h"
 
@@ -43,7 +43,10 @@
 
 #import "MKCSDeviceListCell.h"
 
-#import "MKCSServerForAppController.h"
+#import "MKScannerServerForAppController.h"
+
+#import "MKCSServerForAppModel.h"
+
 #import "MKCSScanPageController.h"
 #import "MKCSDeviceDataController.h"
 #import "MKCSSyncDeviceController.h"
@@ -84,7 +87,7 @@ MKScannerDeviceModelDelegate>
     [[MKCSMQTTDataManager shared] clearAllSubscriptions];
     [[MKCSMQTTDataManager shared] disconnect];
     [MKCSMQTTDataManager singleDealloc];
-    [MKCSMQTTServerManager singleDealloc];
+    [MKScannerMQTTServerManager singleDealloc];
 }
 
 - (void)viewDidLoad {
@@ -92,7 +95,7 @@ MKScannerDeviceModelDelegate>
     [self loadSubViews];
     if (self.connectServer) {
         //对于从壳工程进来的时候，需要走本地联网流程
-        [[MKCSMQTTServerManager shared] startWork];
+        [[MKScannerMQTTServerManager shared] startWork];
     }
     
     [self readDataFromDatabase];
@@ -103,7 +106,7 @@ MKScannerDeviceModelDelegate>
 #pragma mark - super method
 
 - (void)rightButtonMethod {
-    MKCSServerForAppController *vc = [[MKCSServerForAppController alloc] init];
+    MKScannerServerForAppController *vc = [[MKScannerServerForAppController alloc] initWithProtocol:[[MKCSServerForAppModel alloc] init]];
     [self.navigationController pushViewController:vc animated:YES];
 }
 
@@ -361,7 +364,7 @@ MKScannerDeviceModelDelegate>
 
 /// 当前MQTT服务器连接状态发生改变
 - (void)serverManagerStateChanged {
-    if ([MKCSMQTTDataManager shared].state == MKCSMQTTSessionManagerStateConnecting) {
+    if ([MKCSMQTTDataManager shared].state == MKScannerMQTTSessionManagerStateConnecting) {
         UIView *customNavBar = [self valueForKey:@"customNavBar"];
         if (customNavBar) {
             [self.loadingView showText:@"Connecting..."
@@ -370,12 +373,12 @@ MKScannerDeviceModelDelegate>
         }
         return;
     }
-    if ([MKCSMQTTDataManager shared].state == MKCSMQTTSessionManagerStateConnected) {
+    if ([MKCSMQTTDataManager shared].state == MKScannerMQTTSessionManagerStateConnected) {
         [self.loadingView hidden];
         self.defaultTitle = @"MKScannerPro";
         return;
     }
-    if ([MKCSMQTTDataManager shared].state == MKCSMQTTSessionManagerStateError) {
+    if ([MKCSMQTTDataManager shared].state == MKScannerMQTTSessionManagerStateError) {
         [self.loadingView hidden];
         self.defaultTitle = @"Connect Failed";
         return;
@@ -515,7 +518,8 @@ MKScannerDeviceModelDelegate>
 
 - (void)readDataFromDatabase {
     [[MKHudManager share] showHUDWithTitle:@"Reading..." inView:self.view isPenetration:NO];
-    [MKCSDeviceDatabaseManager readLocalDeviceWithSucBlock:^(NSArray<MKCSDeviceModel *> * _Nonnull deviceList) {
+    [MKScannerDeviceDatabaseManager readLocalDeviceWithConfig:[MKCSDeviceModel dbConfig]
+                                                 sucBlock:^(NSArray<MKCSDeviceModel *> * _Nonnull deviceList) {
         [[MKHudManager share] hide];
         [self loadTopics:deviceList];
     } failedBlock:^(NSError * _Nonnull error) {
@@ -571,7 +575,9 @@ MKScannerDeviceModelDelegate>
 - (void)removeDeviceFromLocal:(NSInteger)index {
     MKCSDeviceListModel *deviceModel = self.dataList[index];
     [[MKHudManager share] showHUDWithTitle:@"Delete..." inView:self.view isPenetration:NO];
-    [MKCSDeviceDatabaseManager deleteDeviceWithMacAddress:deviceModel.macAddress sucBlock:^{
+    [MKScannerDeviceDatabaseManager deleteDeviceWithMacAddress:deviceModel.macAddress
+                                                    config:[MKCSDeviceModel dbConfig]
+                                                  sucBlock:^{
         [[MKHudManager share] hide];
         [self.dataList removeObject:deviceModel];
         [[MKCSMQTTDataManager shared] unsubscriptions:@[[deviceModel currentPublishedTopic]]];

@@ -10,11 +10,11 @@
 
 #import "MKScannerExcelProtocol.h"
 
-#import "MKCSServerConfigDefines.h"
+#import "MKScannerServerForAppProtocol.h"
 
 NS_ASSUME_NONNULL_BEGIN
 
-@interface MKCSServerForAppModel : NSObject<MKScannerExcelAppProtocol,MKCSServerParamsProtocol>
+@interface MKCSServerForAppModel : NSObject<MKScannerServerForAppProtocol>
 
 @property (nonatomic, copy)NSString *host;
 
@@ -54,7 +54,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 /// 更新数据
 /// @param model 数据源
-- (void)updateValue:(MKCSServerForAppModel *)model;
+- (void)updateValue:(NSDictionary *)json;
 
 @end
 

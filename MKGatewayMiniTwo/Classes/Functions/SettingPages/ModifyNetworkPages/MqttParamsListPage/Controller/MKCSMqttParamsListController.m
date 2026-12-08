@@ -29,7 +29,7 @@
 
 #import "MKCSDeviceModel.h"
 
-#import "MKCSDeviceDatabaseManager.h"
+#import "MKScannerDeviceDatabaseManager.h"
 
 #import "MKCSMqttParamsModel.h"
 #import "MKCSMqttServerModel.h"
@@ -156,7 +156,10 @@
 #pragma mark - private method
 - (void)updateLocaDeviceData {
     [[MKHudManager share] showHUDWithTitle:@"Waiting..." inView:self.view isPenetration:NO];
-    [MKCSDeviceDatabaseManager updateClientID:self.dataModel.clientID subscribedTopic:self.dataModel.subscribeTopic publishedTopic:self.dataModel.publishTopic lwtStatus:self.dataModel.lwtStatus lwtTopic:self.dataModel.lwtTopic macAddress:[MKScannerDeviceModelManager shared].macAddress sucBlock:^{
+    [MKScannerDeviceDatabaseManager updateClientID:self.dataModel.clientID subscribedTopic:self.dataModel.subscribeTopic publishedTopic:self.dataModel.publishTopic lwtStatus:self.dataModel.lwtStatus lwtTopic:self.dataModel.lwtTopic macAddress:[MKScannerDeviceModelManager shared].macAddress
+                                   networkType:nil
+                                        config:[MKCSDeviceModel dbConfig]
+                                      sucBlock:^{
         [[MKHudManager share] hide];
         [self.view showCentralToast:@"Setup succeed!"];
         [[NSNotificationCenter defaultCenter] postNotificationName:@"mk_cs_deviceModifyMQTTServerSuccessNotification"
